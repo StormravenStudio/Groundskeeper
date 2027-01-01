@@ -35,8 +35,8 @@
 - [X] T009 [P] Write `Source/Rules.cs`: the `Rules.*` methods from data-model.md
 - [X] T010 [P] Write `Source/PlantList.cs`: starting list, changes, reset and matching, per data-model.md "Starting list" and `GroundskeeperSettings.plantChanges`. Take the exact Def names from the game's Defs
 - [X] T011 [P] Write `Source/DropRing.cs`: `DropRing.Cells` from data-model.md
-- [ ] T012 Write `Source/GroundskeeperSettings.cs`: all fields and `Version` from data-model.md `GroundskeeperSettings`, saving, Return to Default
-- [ ] T013 Write `Tests/Rules/RuleTests.cs`: one test per row in `cases.md`
+- [X] T012 Write `Source/GroundskeeperSettings.cs`: all fields and `Version` from data-model.md `GroundskeeperSettings`, saving, Return to Default
+- [X] T013 Write `Tests/Rules/RuleTests.cs`: one test per row in `cases.md`
 
 **Checkpoint**: all rule tests pass, without opening the game.
 
