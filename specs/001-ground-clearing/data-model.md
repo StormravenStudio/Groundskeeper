@@ -14,7 +14,7 @@ Not saved, rebuilt when needed:
 |---|---|---|
 | `areaCells` | The marked cells as a list | When the area changed |
 | `ring` | Cells outside the area within 10 tiles (D9) | When the area changed, the first time a chunk needs it |
-| `plants`, `chunks`, `filth` | Things in the area that may need clearing | When somebody looks for work and the lists are older than 250 ticks, or the area or the options changed (D3) |
+| `plants`, `chunks`, `filth` | Things in the area that may need clearing | When somebody looks for work and the lists are 250 ticks old or more, or the area or the options changed (D3) |
 | `snowCells` | Cells in the area with enough snow or sand | Same |
 | `noDropSpotUntil` | Per colonist: don't search for a drop spot before this tick | Set to now + 600 after a search that found nothing |
 
@@ -48,7 +48,7 @@ No map, no Defs, no `Find`. The game-facing classes look the values up and call 
 | `Rules.PlantIsLeftAlone` | kind ticked, Prevent Cutting on, in a growing zone or planter | left alone? | FR-012 |
 | `Rules.PlantIsWanted` | is a tree, plants switch, trees switch, left alone, marked for extraction | cut it? | FR-004, FR-017 |
 | `Rules.ChunkIsWanted` | rocks switch, is a rock chunk, already in storage that accepts it | carry it off? | FR-005, FR-006 |
-| `Rules.LayersToClear` | snow depth, sand depth, snow switch, sand switch | none, snow, sand or both; a layer under 0.2 doesn't count | FR-007, S8 |
+| `Rules.LayersToClear` | snow depth, sand depth, snow switch, sand switch | none, snow, sand or both. Only switched-on layers count. None of them 0.2 deep or more: none. Otherwise every switched-on layer that lies there at all, a thin one too, as the game does | FR-007, S8 |
 | `Rules.FilthIsWanted` | clean switch, in the home area, ticks since it was last added to | clean it? (not in the home area, from 600 ticks) | FR-023 |
 | `Rules.ListsAreStale` | ticks now, ticks at last rebuild, something changed | rebuild? (from 250 ticks) | D3 |
 | `DropRing.Cells` | marked cells, map width and height, reach 10 | the cells outside within reach, diagonals counting as one | FR-005, S7 |

@@ -10,10 +10,10 @@
 
 ## Phase 1: Tests first (QA Analyst)
 
-- [ ] T001 Write the rule cases in `Tests/Rules/cases.md`: one group per row of "Rules on plain values" in data-model.md, edges included (0.2 depth, 600 ticks, 250 ticks, 10 tiles)
-- [ ] T002 Write `Pickle/Features/loads-cleanly.feature` and one feature file per user story, `us1-clearing.feature` to `us6-keep-clean.feature`, without repeating a rule from T001
-- [ ] T003 Write `Pickle/Features/looks.feature` (`@looks`): both buttons in the Zone tab; the area with a button selected, far and close; the area with no button selected; the options page as it opens, with "Only show ticked" on, and while searching
-- [ ] T004 List the coverage (acceptance scenario → test), the custom steps and the save the tests need, and the manual checks, in the report to the Lead Developer
+- [X] T001 Write the rule cases in `Tests/Rules/cases.md`: one group per row of "Rules on plain values" in data-model.md, edges included (0.2 depth, 600 ticks, 250 ticks, 10 tiles)
+- [X] T002 Write `Pickle/Features/loads-cleanly.feature` and one feature file per user story, `us1-clearing.feature` to `us6-keep-clean.feature`, without repeating a rule from T001
+- [X] T003 Write `Pickle/Features/looks.feature` (`@looks`): both buttons in the Zone tab; the area with a button selected, far and close; the area with no button selected; the options page as it opens, with "Only show ticked" on, and while searching
+- [X] T004 List the coverage (acceptance scenario → test), the custom steps and the save the tests need, and the manual checks, in the report to the Lead Developer
 
 **Checkpoint**: every acceptance scenario has a rule case, a Pickle scenario or a manual check.
 
