@@ -17,6 +17,7 @@ Not saved, rebuilt when needed:
 | `plants`, `chunks`, `filth` | Things in the area that may need clearing | When somebody looks for work and the lists are 250 ticks old or more, or the area or the options changed (D3) |
 | `snowCells` | Cells in the area with enough snow or sand | Same |
 | `noDropSpotUntil` | Per colonist: don't search for a drop spot before this tick | Set to now + 600 after a search that found nothing |
+| `dropSpots` | Per colonist: the drop spot found last. Asking whether there is a job for a chunk checks this one cell again, and searches only if it no longer does | After each search that found one; emptied when the area changed |
 
 - The pass over the area fills a list only when its switch is on.
 - Painting a cell only marks the lists and the ring as out of date. The rebuild happens once, later.

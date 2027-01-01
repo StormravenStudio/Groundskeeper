@@ -29,6 +29,7 @@ namespace Groundskeeper
         private readonly List<IntVec3> snowCells = new List<IntVec3>();
         private readonly List<Thing> filth = new List<Thing>();
         private readonly Dictionary<Pawn, int> noDropSpotUntil = new Dictionary<Pawn, int>();
+        private readonly Dictionary<Pawn, IntVec3> dropSpots = new Dictionary<Pawn, IntVec3>();
         private List<IntVec3> ring;
         private bool areaCellsStale = true;
         private bool listsChanged = true;
@@ -82,6 +83,16 @@ namespace Groundskeeper
             noDropSpotUntil[pawn] = Find.TickManager.TicksGame + DropSearchPauseTicks;
         }
 
+        /// <summary>
+        /// The drop spot last found for the colonist, in the area as it is now. It may have been filled since.
+        /// </summary>
+        public bool TryGetDropSpot(Pawn pawn, out IntVec3 cell) => dropSpots.TryGetValue(pawn, out cell);
+
+        public void RememberDropSpot(Pawn pawn, IntVec3 cell)
+        {
+            dropSpots[pawn] = cell;
+        }
+
         public CellBoolDrawer Drawer => drawer ?? (drawer = new CellBoolDrawer(this, map.Size.x, map.Size.z, 3650));
 
         public Color Color => AreaColor;
@@ -99,6 +110,7 @@ namespace Groundskeeper
             areaCellsStale = true;
             listsChanged = true;
             ring = null;
+            dropSpots.Clear();
             drawer?.SetDirty();
         }
 

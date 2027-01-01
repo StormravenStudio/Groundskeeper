@@ -30,14 +30,8 @@ namespace Groundskeeper
         public static Job OutsideAreaJob(Pawn pawn, Thing chunk, bool forced)
         {
             MapComponent_GroundClearing clearing = pawn.Map.GetComponent<MapComponent_GroundClearing>();
-            if (!forced && clearing.DropSearchPaused(pawn))
+            if ((!forced && clearing.DropSearchPaused(pawn)) || !SearchDropCell(pawn, chunk, clearing, out IntVec3 cell))
             {
-                return null;
-            }
-
-            if (!TryFindDropCell(pawn, chunk, clearing.Ring, out IntVec3 cell))
-            {
-                clearing.PauseDropSearch(pawn);
                 return null;
             }
 
@@ -47,6 +41,44 @@ namespace Groundskeeper
             job.haulMode = HaulMode.ToCellNonStorage;
             job.ignoreDesignations = true;
             return job;
+        }
+
+        /// <summary>
+        /// Would <see cref="OutsideAreaJob"/> give a job? The game asks this of one chunk after another, so it
+        /// searches only when the spot found last doesn't do for this chunk.
+        /// </summary>
+        public static bool HasDropSpot(Pawn pawn, Thing chunk, bool forced)
+        {
+            MapComponent_GroundClearing clearing = pawn.Map.GetComponent<MapComponent_GroundClearing>();
+            if (!forced && clearing.DropSearchPaused(pawn))
+            {
+                return false;
+            }
+
+            return RememberedSpotStillGood(pawn, chunk, clearing) || SearchDropCell(pawn, chunk, clearing, out _);
+        }
+
+        /// <summary>
+        /// Every condition is asked again, so a yes means that a search for this chunk finds a spot too: this
+        /// one or a nearer one.
+        /// </summary>
+        private static bool RememberedSpotStillGood(Pawn pawn, Thing chunk, MapComponent_GroundClearing clearing)
+        {
+            return clearing.TryGetDropSpot(pawn, out IntVec3 cell) && CanPutDown(pawn, chunk, cell);
+        }
+
+        /// <summary>The one search: remembers what it found, or lets the colonist wait before the next.</summary>
+        private static bool SearchDropCell(Pawn pawn, Thing chunk, MapComponent_GroundClearing clearing,
+            out IntVec3 cell)
+        {
+            if (!TryFindDropCell(pawn, chunk, clearing.Ring, out cell))
+            {
+                clearing.PauseDropSearch(pawn);
+                return false;
+            }
+
+            clearing.RememberDropSpot(pawn, cell);
+            return true;
         }
 
         /// <summary>The suitable cell of the ring nearest to the chunk (D9).</summary>
@@ -124,18 +156,30 @@ namespace Groundskeeper
             return pawn.Map.GetComponent<MapComponent_GroundClearing>().Chunks;
         }
 
-        // HasJobOnThing is the base one, which asks for the job: the two can't disagree.
+        // Both ask the same in the same order, and a stockpile that takes it comes first in both. HasJobOnThing
+        // must never say yes where JobOnThing then gives nothing: the game logs an error for that.
+        public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
+        {
+            return MayCarry(pawn, t, forced)
+                && (HaulAIUtility.HaulToStorageJob(pawn, t, forced) != null
+                    || ChunkWork.HasDropSpot(pawn, t, forced));
+        }
+
         public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
-            if (!ChunkWork.IsWantedInArea(t)
-                || t.IsForbidden(pawn)
-                || !HaulAIUtility.PawnCanAutomaticallyHaulFast(pawn, t, forced))
+            if (!MayCarry(pawn, t, forced))
             {
                 return null;
             }
 
-            // A stockpile that takes it comes first.
             return HaulAIUtility.HaulToStorageJob(pawn, t, forced) ?? ChunkWork.OutsideAreaJob(pawn, t, forced);
+        }
+
+        private static bool MayCarry(Pawn pawn, Thing t, bool forced)
+        {
+            return ChunkWork.IsWantedInArea(t)
+                && !t.IsForbidden(pawn)
+                && HaulAIUtility.PawnCanAutomaticallyHaulFast(pawn, t, forced);
         }
     }
 }
