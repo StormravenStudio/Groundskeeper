@@ -235,7 +235,7 @@ The five trees are exactly the ones the game puts in its own "super" tree group.
 
 ## Scenario review (confirmed by the customer on 2026-12-31)
 
-Every number or rule a player will notice, next to the acceptance scenarios above. She approved the whole list with our suggestions.
+Every number or rule a player will notice, next to the acceptance scenarios above. The customer approved the whole list with our suggestions.
 
 | # | What | Our suggestion |
 |---|---|---|
@@ -248,7 +248,7 @@ Every number or rule a player will notice, next to the acceptance scenarios abov
 | S7 | Where chunks go without a stockpile | The nearest free ground outside the area, at most 10 tiles from its edge. If there is none, the chunk stays where it is. |
 | S8 | How much snow and sand is cleared | The same as the game's own snow clearing does. |
 | S9 | Left alone from the start (Q7) | The eight plants under "Starting list". |
-| S10 | Switches | Plants, trees, rock chunks, sand and snow, all on from the start. "Keep the area clean" is off from the start (settled with her on 2026-12-30). |
+| S10 | Switches | Plants, trees, rock chunks, sand and snow, all on from the start. "Keep the area clean" is off from the start (settled with the customer on 2026-12-30). |
 | S11 | Number of areas | One area per map, in as many separate patches as you like. |
 | S12 | Look | Place, button pictures and options layout as in mockup round 1, with the lime-yellow area (option B). |
 | S13 | Keep the area clean: what comes first | The home area is cleaned first, then the marked areas, so a big area outdoors doesn't keep the base dirty. |

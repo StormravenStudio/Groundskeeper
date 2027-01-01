@@ -16,13 +16,14 @@ Rock chunks go to a stockpile that takes them, or else just outside the area. "K
 
 - Plants you have ticked in the options.
 - Plants with the game's Prevent Cutting on.
-- Plants sown in a growing zone or growing in a planter.
+- Any plant in a growing zone or planter, whether it was sown there or came up by itself.
 
 ## Good to know
 
 - **Special trees:** the anima tree and the other special trees have Prevent Cutting on by default. To have one cut, untick it in the options and also switch Prevent Cutting off on the tree itself.
 - **Gravships:** the marked area doesn't travel with the ship. Mark it again where you land.
 - **Clear Ground:** running both mods together isn't supported. Use one or the other.
+- **Removing the mod:** after removing it from a saved game, the first load can show a red error message or a few. Save the game again and they're gone.
 
 ## Requirements
 

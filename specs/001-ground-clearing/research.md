@@ -1,6 +1,6 @@
 # Research: Ground clearing
 
-Facts about the game that the plan builds on. Read from RimWorld 1.7 (1.7.9846) code on 2026-12-31, before the customer's scenario answers; none of it depends on them. R6 to R9 and the decisions were added with the plan, after she approved the scenarios. All of it comes from reading, not from trying it in the game.
+Facts about the game that the plan builds on. Read from RimWorld 1.7 (1.7.9846) code on 2026-12-31, before the customer's scenario answers; none of it depends on them. R6 to R9 and the decisions were added with the plan, after the customer approved the scenarios. All of it comes from reading, not from trying it in the game.
 
 ## Checked
 

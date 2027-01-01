@@ -60,10 +60,12 @@ No map, no Defs, no `Find`. The game-facing classes look the values up and call 
 
 **Plant** (`GK_CutInArea`): in the area, `PlantIsWanted`, not hidden by fog, not burning, can be reserved, and the colonist is willing to cut it (`PlantUtility.PawnWillingToCutPlant_Job`) → walk → cut → yield as by hand → gone. The job ends at once when the plant leaves the area or stops being wanted. A stump left by a felled tree joins the same job if it is wanted itself.
 
-**Chunk**: in the area, `ChunkIsWanted`, `HaulAIUtility.PawnCanAutomaticallyHaulFast` → a better storage exists: the game's storage job → otherwise the nearest ring cell that is allowed, reachable, reservable, standable, free, not burning, not a trap, not in a growing zone and not next to rock marked for mining → the game's `HaulToCell`, not as storage, ignoring marks → otherwise nothing, and `noDropSpotUntil` is set.
+**Chunk**: in the area, `ChunkIsWanted`, `HaulAIUtility.PawnCanAutomaticallyHaulFast` → a better storage exists: the game's storage job → otherwise the nearest ring cell that is allowed, reachable, reservable, standable, not a door, free, not burning, not a trap, not in a growing zone and not next to rock marked for mining → the game's `HaulToCell`, not as storage, ignoring marks → otherwise nothing, and `noDropSpotUntil` is set.
 
 **Snow and sand** (`GK_ClearSnowInArea`): in the area, `LayersToClear` isn't none, not hidden by fog, can be reserved → walk → work of 50 per unit of depth of the layers being cleared → those layers to 0. The job ends when nothing is left to clear.
 
 **Filth** (`GK_CleanInArea`): in the area, `FilthIsWanted`, not hidden by fog, can be reserved → up to 15 pieces nearby in the same room → each cleaned as in the game. A piece that is no longer wanted is skipped.
 
 A direct order from the player (right click, "prioritize") follows the same checks, but ignores `noDropSpotUntil`.
+
+All of these start from the lists. A thing that appeared after the last rebuild can be missing from them for up to 250 ticks, also for a right-click "prioritize".

@@ -29,8 +29,4 @@
   <GK_NoPlants>No plants found.</GK_NoPlants>
   <GK_ReturnToDefault>Return to Default</GK_ReturnToDefault>
 
-  <!-- What a colonist is doing -->
-  <GK_ReportClearingSnow>clearing snow.</GK_ReportClearingSnow>
-  <GK_ReportClearingSand>clearing sand.</GK_ReportClearingSand>
-
 </LanguageData>
