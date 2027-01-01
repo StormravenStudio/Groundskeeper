@@ -12,6 +12,8 @@ namespace Groundskeeper
     {
         public static GroundskeeperSettings Settings;
 
+        public readonly OptionsWindow Options = new OptionsWindow();
+
         public GroundskeeperMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<GroundskeeperSettings>();
@@ -21,6 +23,14 @@ namespace Groundskeeper
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
+            Options.Draw(inRect);
+        }
+
+        /// <summary>The game calls this when the page is closed.</summary>
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            Options.Reset();
         }
     }
 }

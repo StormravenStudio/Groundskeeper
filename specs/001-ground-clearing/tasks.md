@@ -63,8 +63,8 @@
 
 **Independent test**: `us2-plant-list.feature`
 
-- [ ] T018 [US2] Write the plant list part of `Source/OptionsWindow.cs`: points 5 to 7 and "Behavior" in contracts/options-window.md
-- [ ] T019 [US2] Connect `Source/OptionsWindow.cs` to `Source/GroundskeeperMod.cs`, and the settings' `Version` to the lists in `Source/MapComponent_GroundClearing.cs`, so a tick counts at once (FR-019)
+- [X] T018 [US2] Write the plant list part of `Source/OptionsWindow.cs`: points 5 to 7 and "Behavior" in contracts/options-window.md
+- [X] T019 [US2] Connect `Source/OptionsWindow.cs` to `Source/GroundskeeperMod.cs`, and the settings' `Version` to the lists in `Source/MapComponent_GroundClearing.cs`, so a tick counts at once (FR-019)
 
 **Checkpoint**: `us2-plant-list.feature` passes, a plant ticked during the cutting included.
 

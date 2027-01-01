@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using HarmonyLib;
 using RimWorks.Pickle;
 using RimWorld;
 using Verse;
@@ -174,6 +176,39 @@ namespace Groundskeeper.Steps
             return RunUntil(ctx, ticks, () => Colonist(ctx, name).CurJobDef?.defName == job, () => Describe(Colonist(ctx, name)));
         }
 
+        private static bool IsDoingOn(Pawn pawn, string job, IntVec3 cell)
+        {
+            return pawn.CurJobDef?.defName == job && pawn.CurJob.targetA.Cell == cell;
+        }
+
+        [When("the game runs until {string} is doing the job {string} on \\({int}, {int}\\), for at most {int} ticks", TimeoutSeconds = StepTimeoutSeconds)]
+        public Task RunUntilDoingOn(PickleContext ctx, string name, string job, int x, int z, int ticks)
+        {
+            return RunUntil(ctx, ticks, () => IsDoingOn(Colonist(ctx, name), job, Cell(ctx, x, z)),
+                () => Describe(Colonist(ctx, name)));
+        }
+
+        [Then("{string} is not doing the job {string} on \\({int}, {int}\\)")]
+        public Task NotDoingOn(PickleContext ctx, string name, string job, int x, int z)
+        {
+            return OnMain(() =>
+            {
+                Pawn pawn = Colonist(ctx, name);
+                ctx.Assert(!IsDoingOn(pawn, job, Cell(ctx, x, z)), Describe(pawn));
+            });
+        }
+
+        /// <summary>At the plant, with work on it begun.</summary>
+        [When("the game runs until {string} is cutting, for at most {int} ticks", TimeoutSeconds = StepTimeoutSeconds)]
+        public Task RunUntilCutting(PickleContext ctx, string name, int ticks)
+        {
+            FieldInfo workDone = AccessTools.Field(typeof(JobDriver_PlantWork), "workDone");
+            ctx.Require(workDone != null, "the game's plant work job has no work count");
+            return RunUntil(ctx, ticks,
+                () => Colonist(ctx, name).jobs.curDriver is JobDriver_PlantWork driver && (float)workDone.GetValue(driver) > 0f,
+                () => Describe(Colonist(ctx, name)));
+        }
+
         [Then("{string} is not doing the job {string}")]
         public Task NotDoing(PickleContext ctx, string name, string job)
         {
@@ -340,6 +375,71 @@ namespace Groundskeeper.Steps
                     .Where(d => d.def == DesignationDefOf.CutPlant || d.def == DesignationDefOf.HarvestPlant)
                     .ToList();
                 ctx.Assert(marks.Count == 0, $"{marks.Count} plant(s) are marked, such as {marks.FirstOrDefault()?.target}");
+            });
+        }
+
+        [Given("a sown {string} grows at \\({int}, {int}\\)")]
+        public async Task SownGrows(PickleContext ctx, string defName, int x, int z)
+        {
+            await Grow(ctx, defName, x, z, 1f);
+            await OnMain(() => { PlantAt(ctx, x, z).sown = true; });
+        }
+
+        [Given("a {string} is planted in a plant pot at \\({int}, {int}\\)")]
+        public async Task PlantedInPot(PickleContext ctx, string defName, int x, int z)
+        {
+            await OnMain(() =>
+            {
+                ThingDef potDef = Def<ThingDef>(ctx, "PlantPot");
+                Thing pot = ThingMaker.MakeThing(potDef, potDef.MadeFromStuff ? ThingDefOf.Steel : null);
+                pot.SetFaction(Faction.OfPlayer);
+                GenSpawn.Spawn(pot, Cell(ctx, x, z), Find.CurrentMap, WipeMode.Vanish);
+            });
+            await SownGrows(ctx, defName, x, z);
+        }
+
+        [Given("a growing zone covers \\({int}, {int}\\) to \\({int}, {int}\\)")]
+        public Task GrowingZone(PickleContext ctx, int x1, int z1, int x2, int z2)
+        {
+            return OnMain(() =>
+            {
+                Map map = RequireMap(ctx);
+                var zone = new Zone_Growing(map.zoneManager);
+                map.zoneManager.RegisterZone(zone);
+                foreach (IntVec3 cell in AreaSteps.Rect(x1, z1, x2, z2))
+                {
+                    zone.AddCell(cell);
+                }
+            });
+        }
+
+        [When("the growing zones are removed")]
+        public Task RemoveGrowingZones(PickleContext ctx)
+        {
+            return OnMain(() =>
+            {
+                List<Zone_Growing> zones = RequireMap(ctx).zoneManager.AllZones.OfType<Zone_Growing>().ToList();
+                ctx.Require(zones.Count > 0, "there is no growing zone");
+                zones.ForEach(z => z.Delete());
+            });
+        }
+
+        /// <summary>Presses the plant's own Prevent Cutting button.</summary>
+        [Given("Prevent Cutting is switched on for the plant at \\({int}, {int}\\)")]
+        public Task PreventCutting(PickleContext ctx, int x, int z)
+        {
+            return OnMain(() =>
+            {
+                CompPlantPreventCutting comp = PlantAt(ctx, x, z).TryGetComp<CompPlantPreventCutting>();
+                ctx.Require(comp != null, $"the plant at ({x}, {z}) has no Prevent Cutting");
+                if (!comp.PreventCutting)
+                {
+                    Command_Toggle button = comp.CompGetGizmosExtra().OfType<Command_Toggle>().FirstOrDefault();
+                    ctx.Require(button != null, "the plant shows no Prevent Cutting button");
+                    button.toggleAction();
+                }
+
+                ctx.Require(comp.PreventCutting, "Prevent Cutting did not switch on");
             });
         }
 
