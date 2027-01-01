@@ -273,6 +273,10 @@ Every number or rule a player will notice, next to the acceptance scenarios abov
 - **Q9:** something planted counts as wild once its growing zone or planter is gone, so it is cut.
 - **Mockup round 1:** approved. The area is lime-yellow (option B) and is only shown while one of the two buttons is selected. The mockup's button pictures are the real ones. The options page is good as shown.
 
+### Found while building
+
+- **US3-6 (forbidden chunk):** the game's own rock chunks can't be forbidden by the player. "Forbidden" therefore means forbidden to a colonist, for example outside their allowed area. A chunk from another mod that can be forbidden is left alone too.
+
 ### Still open
 
 Nothing that affects the build. The kind of picture for the Steam page is asked later.

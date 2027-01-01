@@ -13,7 +13,10 @@ Feature: Groundskeeper - rock chunks are carried off
   Scenario: US3-2, US3-3, US3-5, US3-6 - with no stockpile the chunk goes just outside, and nothing else is touched
     Given a "ChunkGranite" lies at (106, 102)
     And I call the "ChunkGranite" at (106, 102) "loose chunk"
-    And a forbidden "ChunkGranite" lies at (100, 102)
+    # US3-6: the game's rock chunks have no forbid switch. A chunk outside the colonist's allowed area is
+    # forbidden to that colonist, so the allowed area leaves out column x = 100, where only this chunk lies.
+    And a "ChunkGranite" lies at (100, 102)
+    And "Wren" is only allowed in the area from (101, 90) to (125, 115)
     And a "ChunkSlagSteel" lies at (101, 101)
     And a "Steel" lies at (101, 103)
     And a corpse of a "Hare" lies at (102, 101)

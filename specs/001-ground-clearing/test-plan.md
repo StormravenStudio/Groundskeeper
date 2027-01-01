@@ -35,7 +35,7 @@ Written with the tests (tasks T001 to T004). Rule cases: `Tests/Rules/cases.md` 
 | US3-3 | | us3: US3-2, US3-3 | |
 | US3-4 | R18 | us3: US3-1, US3-4 | |
 | US3-5 | R17 | us3: US3-2 ... US3-5 | |
-| US3-6 | | us3: US3-2 ... US3-6 | |
+| US3-6 | | us3: US3-2 ... US3-6 (through a colonist's allowed area; the game's chunks can't be forbidden) | |
 | US4-1 | R21 | us4: US4-1 | |
 | US4-2 | R22 | us4: US4-2 (Odyssey) | M7 |
 | US4-3 | | us4: both | M7 |
@@ -219,7 +219,7 @@ Every step does all game access on the main thread (`OnMain`). Add them phase by
 
 | Step | Does | From |
 |---|---|---|
-| `a {string} lies at \({int}, {int}\)` / `a forbidden {string} lies at \({int}, {int}\)` | One item | ColonistNamePlates (`a stack of {string} lies at`) |
+| `a {string} lies at \({int}, {int}\)` | One item | ColonistNamePlates (`a stack of {string} lies at`) |
 | `a corpse of a {string} lies at \({int}, {int}\)` | Fresh corpse | new |
 | `a stockpile zone for rock chunks covers \({int}, {int}\) to \({int}, {int}\)` | Accepts stone chunks; all stockpiles same priority | ColonistNamePlates (`a stockpile zone covers`) |
 | `I call the {string} at \({int}, {int}\) {string}` | Remembers that one thing | new |
