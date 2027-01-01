@@ -35,7 +35,7 @@ Feature: Groundskeeper - look states
   Scenario: Look - the area from far out, in two patches
     Given the ground from (100, 100) to (106, 104) is marked for ground clearing
     And the ground from (114, 106) to (122, 112) is marked for ground clearing
-    When I zoom the camera to 60 cells
+    When I zoom the camera to 50 cells
     And I select the ground clearing button "Expand ground clearing"
     And the game runs for 5 ticks
     Then the ground-clearing area is being drawn in lime-yellow
