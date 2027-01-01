@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using RimWorks.Pickle;
@@ -238,6 +240,24 @@ namespace Groundskeeper.Steps
         // ====================================================================================
         // Load checks
         // ====================================================================================
+
+        /// <summary>Pickle's stock field step, for a defName that more than one def type uses.</summary>
+        [Then("def {string} of type {string} field {string} is {string}")]
+        public Task TypedDefField(PickleContext ctx, string defName, string typeName, string fieldName, string expected)
+        {
+            return OnMain(() =>
+            {
+                Type type = GenTypes.GetTypeInAnyAssembly(typeName);
+                ctx.Require(type != null && typeof(Def).IsAssignableFrom(type), $"there is no def type \"{typeName}\"");
+                Def def = GenDefDatabase.GetDefSilentFail(type, defName, false);
+                ctx.Require(def != null, $"there is no {typeName} \"{defName}\"");
+                FieldInfo field = def.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                ctx.Require(field != null, $"{typeName} has no field \"{fieldName}\"");
+                string actual = Convert.ToString(field.GetValue(def), CultureInfo.InvariantCulture);
+                ctx.Assert(string.Equals(actual, expected, StringComparison.OrdinalIgnoreCase),
+                    $"{typeName} \"{defName}\" field \"{fieldName}\" is \"{actual}\", not \"{expected}\"");
+            });
+        }
 
         [Then("the texture {string} exists")]
         public Task TextureExists(PickleContext ctx, string path)
