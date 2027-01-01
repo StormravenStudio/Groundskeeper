@@ -118,10 +118,11 @@
 - [X] T030 Measure the cost with a 100 by 100 area and 20 colonists (SC-005), and scrolling and searching 500 plants (SC-004); record the numbers in `specs/001-ground-clearing/research.md`. Over the limit: spread the pass over several ticks in `Source/MapComponent_GroundClearing.cs`
 - [x] T031 [P] Fill in `CHANGELOG.md` ("Unreleased"), `README.md` and `docs/connected-mods.md`
 - [X] T032 Code review and security review of the branch; fix what they find; reports on the pull request
-- [ ] T033 Full test run with every scenario, then merge
+- [X] T033 Full test run with every scenario, then merge
   - 2027-01-01: all DLCs 44 of 45, the one failure a far-out zoom past the step's limit of 50 (fixed; looks and loads-cleanly then 18 of 18). Base game only: 37 passed, 8 skipped (DLC scenarios), 0 failed.
-- [ ] T034 Look check on the merged build against mockup round 1 (`Pickle/Features/looks.feature`), result recorded here
-- [ ] T035 Write the progress update in `docs/updates/`
+- [X] T034 Look check on the merged build against mockup round 1 (`Pickle/Features/looks.feature`), result recorded here
+  - Look check (2027-01-01): 9 states, all match the approved mockup (report 2027-01-01_011059). At 1280x720 the Zone tab wraps between the two buttons; that is the game's layout.
+- [X] T035 Write the progress update in `docs/updates/`
 
 ---
 

@@ -8,6 +8,8 @@ Every other mod this one touches: needs, supports, adds content for, or was chec
 |---|---|---|---|---|---|---|
 | Harmony | https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077 | Required | Listed as a dependency and loaded first | Yes, a public library | Workshop version, 2027-01-01 | Every test runs with it |
 | Clear Ground | https://steamcommunity.com/sharedfiles/filedetails/?id=2013560306 | Not needed: this mod replaces it | Nothing | No | | Not tested: running both isn't supported |
+| Stackable Chunks | https://steamcommunity.com/sharedfiles/filedetails/?id=3222674854 | No | Nothing. It lets rock chunks stack | No | Workshop version, 2027-01-01 | All in-game tests together with Complex Jobs: one difference, a chunk can join a stack already stored inside the area and stay there, which is allowed |
+| [FSF] Complex Jobs | https://steamcommunity.com/sharedfiles/filedetails/?id=2069684319 | No | Nothing. It renames and reorders work columns; our jobs stay under Plant cut, Haul (which it renames) and Clean | No | Workshop version, 2027-01-01 | All in-game tests together with Stackable Chunks, default settings. Its "Clear Snow" work type setting not tested |
 
 - **What we rely on:** the exact things that would break us if they changed: Def names, public classes and methods, a setting, a texture path.
 - **Official?** "Yes" when the author offers it for other mods (a public API, a documented Def), "No" when we found it by reading their mod and it could change without notice.
