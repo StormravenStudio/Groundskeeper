@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-31
 
-**Status**: Draft
+**Status**: Scenarios and look approved by the customer on 2026-12-31; ready to build
 
 **Input**: `docs/PRD.md` (approved by the customer on 2026-12-30): mark an area and colonists keep it clear of plants, trees, rock chunks, sand and snow, except for the plants on a list the player sets in the options. Plus change request C1, approved by the owner on 2026-12-31: an extra switch, "Keep the area clean".
 
@@ -139,7 +139,9 @@ The player turns on "Keep the area clean" in the options, and colonists also cle
 - Colonists whose beliefs forbid or dislike cutting trees: the game's own rules for them apply.
 - The area is marked before a building goes up on it: the building is left alone.
 - The mod is added to a colony in progress: it starts with no area, and nothing is cleared until the player marks one.
-- The map is abandoned or left: its area goes with it and other maps keep theirs.
+- The map is abandoned or left: its area goes with it and other maps keep theirs. That includes leaving by gravship: unlike the game's own areas, this one doesn't travel with the ship and has to be marked again.
+- Mechanoids that do the same kind of work (cutting, hauling, cleaning) clear the area too, as they do the game's own jobs of that kind.
+- A colonist is already carrying off a chunk when the area or the switch changes: that one chunk is still put away.
 
 ## Requirements *(mandatory)*
 
@@ -148,7 +150,7 @@ The player turns on "Keep the area clean" in the options, and colonists also cle
 **The area**
 
 - **FR-001**: The mod MUST add two buttons beside the game's other zone and area buttons, "Expand ground clearing" and "Clear ground clearing", which add dragged ground to the area and take it out.
-- **FR-002**: The area MUST be shown as its own color on the map while either button is in use, and not otherwise.
+- **FR-002**: The area MUST be shown in lime-yellow on the map while either button is in use, and not otherwise.
 - **FR-003**: Each map MUST have one ground-clearing area of its own, saved with the game.
 
 **What is cleared**
@@ -157,8 +159,8 @@ The player turns on "Keep the area clean" in the options, and colonists also cle
 - **FR-005**: Colonists MUST move rock chunks in the area to a stockpile that accepts them or, when there is none, to the nearest free ground outside the area, at most 10 tiles from its edge (S7).
 - **FR-006**: A chunk in a stockpile that accepts it, even inside the area, or already put down outside the area MUST NOT be moved because of the area.
 - **FR-007**: Colonists MUST clear away snow lying in the area, and sand where the game has it.
-- **FR-008**: Anything in FR-004, FR-005 and FR-007 that comes back MUST be cleared again for as long as the ground is marked.
-- **FR-009**: Clearing MUST be part of the work the game already has (Plant cut for plants and trees, Haul for chunks, Clean for snow, sand, filth and rubble, as in the game itself), and MUST follow work priorities, allowed areas and forbidden items.
+- **FR-008**: Anything in FR-004, FR-005 and FR-007 that comes back MUST be cleared again for as long as the ground is marked. A plant is cut as soon as it comes up, however small (S3).
+- **FR-009**: Clearing MUST be part of the work the game already has (Plant cut for plants and trees, Haul for chunks, Clean for snow, sand, filth and rubble, as in the game itself), and MUST follow work priorities, allowed areas and forbidden items. Within each kind of work, the colony's ordinary jobs come first and clearing the area after them; snow and sand go in the same order as in the game's own snow-clearing area (S2).
 - **FR-010**: Nothing else may be changed because of the area: not rock walls, ore, buildings, other items or corpses, filth and rubble only as FR-023 says, and nothing outside the area except where a chunk is put down.
 - **FR-011**: Work that can't be done MUST be skipped without repeated attempts or errors.
 
@@ -172,7 +174,7 @@ The player turns on "Keep the area clean" in the options, and colonists also cle
 
 **The options**
 
-- **FR-015**: The options MUST list every plant in the player's game, from DLCs and other mods too, each with a tick box, and a search box that filters by name.
+- **FR-015**: The options MUST list every plant in the player's game, from DLCs and other mods too, each with a tick box and the name of the mod or DLC it comes from. The list can be narrowed by a search box (name), a button that shows one mod's plants only, and a tick "Only show ticked", which is off when the options are opened. The number of ticked plants is shown.
 - **FR-016**: At the start, the plants in "Starting list" below MUST be ticked and everything else unticked.
 - **FR-017**: The options MUST have a switch each for plants, trees, rocks, sand and snow, all on at the start, and a switch "Keep the area clean" for all areas, off at the start.
 - **FR-018**: "Return to Default" MUST restore the starting ticks and switches and MUST NOT change any marked area.
@@ -227,13 +229,13 @@ The five trees are exactly the ones the game puts in its own "super" tree group.
 - A boomshroom is cut like any other plant. It explodes when it is damaged, not when it is cut (research R4).
 - Snow and sand are cleared as far as the game's own snow clearing does it, which leaves a thin dusting (research R2).
 - SC-002, SC-004 and SC-005 are the dev side's own targets; the PRD gives no numbers.
-- The two buttons use placeholder pictures until the final ones are made. They must not be Clear Ground's.
+- The two buttons use the pictures from mockup round 1 (a sickle over a tuft of grass, with a red bar for "Clear"), which we drew ourselves. The customer chose to keep them.
 - Running alongside Clear Ground isn't supported (PRD section 7).
 - Out of scope (PRD sections 3 and 10): different lists for different areas, mining, clearing buildings or other items, and replanting.
 
-## Scenario review (for the customer)
+## Scenario review (confirmed by the customer on 2026-12-31)
 
-What she is asked to confirm, next to the acceptance scenarios above. Every number or rule a player will notice is here with our suggestion; "use your suggestions" settles them all.
+Every number or rule a player will notice, next to the acceptance scenarios above. She approved the whole list with our suggestions.
 
 | # | What | Our suggestion |
 |---|---|---|
@@ -248,7 +250,7 @@ What she is asked to confirm, next to the acceptance scenarios above. Every numb
 | S9 | Left alone from the start (Q7) | The eight plants under "Starting list". |
 | S10 | Switches | Plants, trees, rock chunks, sand and snow, all on from the start. "Keep the area clean" is off from the start (settled with her on 2026-12-30). |
 | S11 | Number of areas | One area per map, in as many separate patches as you like. |
-| S12 | Look | Place, color and layout as in mockup round 1. |
+| S12 | Look | Place, button pictures and options layout as in mockup round 1, with the lime-yellow area (option B). |
 | S13 | Keep the area clean: what comes first | The home area is cleaned first, then the marked areas, so a big area outdoors doesn't keep the base dirty. |
 
 ## Clarifications
@@ -263,13 +265,16 @@ What she is asked to confirm, next to the acceptance scenarios above. Every numb
 - Two buttons that work like the game's other area buttons.
 - "Keep the area clean" (C1) is one switch for all areas, off at the start. It also covers filth, blood and rubble. The owner put it in the first version on 2026-12-31.
 
+### Settled in the scenario review (2026-12-31)
+
+- **S1-S13:** approved as listed above.
+- **Q7:** the starting list of eight plants is right.
+- **Q8:** plants that aren't ripe are cut straight away.
+- **Q9:** something planted counts as wild once its growing zone or planter is gone, so it is cut.
+- **Mockup round 1:** approved. The area is lime-yellow (option B) and is only shown while one of the two buttons is selected. The mockup's button pictures are the real ones. The options page is good as shown.
+
 ### Still open
 
-| # | Question | Who | What depends on it |
-|---|---|---|---|
-| S1-S13 | The suggestions under "Scenario review", not confirmed yet. | Customer | S2 to S7 and S13 shape the work itself, so they are settled before the plan. S12 holds up only the area's color, the buttons and the options window. |
-| Q7 | Is the starting list right, with Gauranlen moss, Gauranlen pods and harbinger trees on it? We assume yes. | Customer | Only the starting ticks (FR-016). A list of names, so it holds nothing up. |
-| Q8 | Cut plants that aren't ripe yet straight away, or wait until they are ripe? We assume straight away. | Customer | Which plants are given out as work (FR-004). Settle before the plan. |
-| Q9 | Does something planted still count as planted once its growing zone or planter is gone? We assume no, so it is cut. | Customer | What is protected (FR-012). Settle before the plan. |
+Nothing that affects the build. The kind of picture for the Steam page is asked later.
 
-Q numbers are the rows in the customer's question list. What we found in the game's code for the plan is in `research.md`.
+Q numbers are the rows in the customer's question list. What we found in the game's code, and the decisions built on it, are in `research.md`.

@@ -1,6 +1,6 @@
 # Research: Ground clearing
 
-Facts about the game that the plan builds on. Read from RimWorld 1.7 (1.7.9846) code on 2026-12-31, before the customer's scenario answers; none of it depends on them. The plan adds its decisions here.
+Facts about the game that the plan builds on. Read from RimWorld 1.7 (1.7.9846) code on 2026-12-31, before the customer's scenario answers; none of it depends on them. R6 to R9 and the decisions were added with the plan, after she approved the scenarios. All of it comes from reading, not from trying it in the game.
 
 ## Checked
 
@@ -35,7 +35,46 @@ Facts about the game that the plan builds on. Read from RimWorld 1.7 (1.7.9846) 
 
 - The game's `HaulAIUtility.HaulAsideJobFor` picks a spot close to the chunk and knows nothing about our area, so the spot can be inside it. We need our own search for a free cell outside the area within 10 tiles of its edge (S7); the haul job it creates (`HaulToCell`, non-storage) can be used.
 
-## Still to check when planning
+### R6. The order of the game's own work (S2, S13)
 
-- The order of the game's own work within Plant cut, Haul and Clean (`priorityInType` in its WorkGiverDefs), to place ours after it (S2, S13).
-- SC-005: an area of 100 by 100 is 10,000 cells. Checking them all for every colonist looking for work is the likely cost. Consider per-map lists of what needs clearing, kept up to date, instead of scanning cells.
+`priorityInType`, highest first. Read from the game's Defs, DLCs included.
+
+| Work type | The game's own work | Ours |
+|---|---|---|
+| PlantCutting | ExtractTree 110, pruning 25, PlantsCut 0 (no value given) | -10 |
+| Hauling | ... HaulGeneral 15, deliver to frames 10, to blueprints 9, HaulMerge 5 | -10 |
+| Cleaning | CleanClearSnow 10, CleanFilth 5, pollution (Biotech) 0 | snow and sand 9, filth -10 |
+
+- `priorityInType` is a plain int used for sorting, and the game itself uses no negative values. `JobGiver_Work` starts from -999, so -10 works. Work givers with the **same** value compete on the last one found, so ours must not share a value with the game's.
+
+### R7. Where the area can live
+
+- `AreaManager` saves its areas in one list. An `Area` subclass of ours in that list would become an empty entry when the mod is removed, and the game's loading code doesn't check for that.
+- `Map` removes empty map components on load (`components.RemoveAll(component == null)`), so a map component of ours can be removed safely. `BoolGrid` (saving) and `CellBoolDrawer` (drawing) are public and work outside `AreaManager`.
+- Gravships carry a fixed set of the game's own areas (`MoveableAreas`). Ours isn't among them.
+
+### R8. Felling without side effects
+
+- The stump and blight side effects in R3 both depend on `PlantDestructionMode.Cut`. With `Chop`, which the game's own harvesting uses, `PlantCollected` leaves the same stump and gives the same yield, but marks neither the stump nor connected blighted plants.
+
+### R9. Finding work
+
+- For things, `JobGiver_Work` walks the list a work giver supplies, nearest first, and calls `HasJobOnThing` only for a candidate that is reachable and nearer than the best so far. Despawned entries are skipped. For cells it does the same when the list is an `IList<IntVec3>`.
+- So the search costs about as much as the game's own search through the same number of plants marked for cutting, as long as we hand it a ready-made list.
+
+## Decisions
+
+| # | Decision | Why | Not chosen |
+|---|---|---|---|
+| D1 | The area is a `BoolGrid` in our own map component, drawn with the game's `CellBoolDrawer` | R7: safe to remove from a save | An `Area` in `AreaManager`: risks breaking saves when the mod is removed |
+| D2 | No Harmony patches. Two buttons through an XML patch, four work givers, three jobs, one map component | R1, R3, R8: an extension point covers everything | Changing the game's cleaning and cutting work with patches |
+| D3 | One list per kind of thing per map, rebuilt when a colonist looks for work and the list is older than 250 ticks, or the area or options changed. Each entry is checked again before it is given out | R9, SC-005: one pass over the area per 250 ticks at most, whatever the number of colonists. Nothing runs when there is no area. New plants are picked up within 250 ticks (S3) | Scanning per colonist; listening to every spawn with patches |
+| D4 | Our cutting job derives from the game's undesignated one, with `Chop`, and stops when the plant is no longer wanted | R3, R8, FR-013. Ticked stumps are left alone and crops aren't marked | `JobDriver_PlantCut` as it is, then undoing its marks |
+| D5 | Any plant standing in a growing zone or planter is left alone, planted or not | FR-012 and the assumption on growing zones in one check; also settles Q9, because without the zone it is wild | `Plant.sown`, which stays true after the zone is gone |
+| D6 | Snow and sand get our own job that clears only the switched-on layers | R2, US5 scenario 2 | The game's job, which always clears both |
+| D7 | Filth in the home area is left to the game; ours takes the rest, up to 15 pieces per trip in the same room, 600 ticks after it was last added to | R1, as the game does | One piece per trip |
+| D8 | Chunks use the game's own haul jobs | Other hauling mods keep working. A chunk already on its way is still put away when the area changes | Our own haul job |
+| D9 | Without a stockpile, chunks go to the nearest suitable cell in the "ring": cells outside the area within 10 tiles of it, diagonals counting as one. The ring is worked out once per change of the area. A colonist who finds no spot doesn't look again for 600 ticks | S7, FR-011. Nearest to the chunk, and never inside the area | The game's `HaulAsideJobFor`, which can pick a spot in the area (R5) |
+| D10 | "Rock chunks" are items in the game's stone chunk category; slag chunks are left alone | PRD: rock chunks only | The game's `Chunk` group, which includes slag |
+| D11 | The plant list saves only what the player changed, by Def name, on top of the starting list | A plant whose mod is gone stays ticked (FR-020); a DLC added later brings its special trees ticked; Return to Default is emptying the changes | Saving every ticked plant |
+| D12 | The normal danger limit for all four kinds of work | Nobody ordered this work, so nobody walks into fire or deadly cold for it | `Danger.Deadly`, as for plants the player marked |
