@@ -101,13 +101,23 @@ namespace Groundskeeper.Steps
             });
         }
 
+        /// <summary>
+        /// Puts the filth there even where the game's maker won't: natural soil takes no dirt from it.
+        /// </summary>
         [Given("filth {string} lies at \\({int}, {int}\\)")]
         public Task FilthLies(PickleContext ctx, string defName, int x, int z)
         {
             return OnMain(() =>
             {
-                ctx.Require(FilthMaker.TryMakeFilth(Cell(ctx, x, z), RequireMap(ctx), Def<ThingDef>(ctx, defName)),
-                    $"no {defName} could be made at ({x}, {z})");
+                Map map = RequireMap(ctx);
+                IntVec3 cell = Cell(ctx, x, z);
+                ThingDef def = Def<ThingDef>(ctx, defName);
+                if (!FilthMaker.TryMakeFilth(cell, map, def))
+                {
+                    Put(ctx, defName, x, z);
+                }
+
+                ctx.Require(cell.GetThingList(map).Any(t => t.def == def), $"no {defName} could be made at ({x}, {z})");
             });
         }
 
