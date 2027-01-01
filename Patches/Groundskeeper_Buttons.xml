@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+
+  <!-- The two buttons in the Zone tab, straight after the allowed area ones. One button per operation:
+       inserting both at once puts them in the tab in reverse order. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses/li[text()="Designator_AreaAllowedClear"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses/li[text()="Designator_AreaAllowedClear"]</xpath>
+      <order>Append</order>
+      <value>
+        <li>Groundskeeper.Designator_GroundClearingExpand</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses</xpath>
+      <value>
+        <li>Groundskeeper.Designator_GroundClearingExpand</li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationInsert">
+    <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses/li[text()="Groundskeeper.Designator_GroundClearingExpand"]</xpath>
+    <order>Append</order>
+    <value>
+      <li>Groundskeeper.Designator_GroundClearingClear</li>
+    </value>
+  </Operation>
+
+</Patch>

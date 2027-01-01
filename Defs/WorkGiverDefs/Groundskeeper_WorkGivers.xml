@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+  <!-- After the colony's own plant cutting: the game's work in this type has no value below 0. -->
+  <WorkGiverDef>
+    <defName>GK_CutPlantsInArea</defName>
+    <label>cut plants in the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_CutInArea</giverClass>
+    <workType>PlantCutting</workType>
+    <priorityInType>-10</priorityInType>
+    <verb>cut</verb>
+    <gerund>cutting</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- After the colony's own hauling: the game's work in this type has no value below 0. -->
+  <WorkGiverDef>
+    <defName>GK_HaulChunksFromArea</defName>
+    <label>haul rock chunks from the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_ChunksFromArea</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>-10</priorityInType>
+    <verb>haul</verb>
+    <gerund>hauling</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- Right after the game's own snow-clearing area, which is 10. -->
+  <WorkGiverDef>
+    <defName>GK_ClearSnowInArea</defName>
+    <label>clear snow and sand in the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_ClearSnowInArea</giverClass>
+    <workType>Cleaning</workType>
+    <priorityInType>9</priorityInType>
+    <verb>clear snow</verb>
+    <gerund>clearing snow</gerund>
+    <scanThings>false</scanThings>
+    <scanCells>true</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- After the home area: the game's own filth cleaning is 5. -->
+  <WorkGiverDef>
+    <defName>GK_CleanFilthInArea</defName>
+    <label>clean filth in the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_CleanInArea</giverClass>
+    <workType>Cleaning</workType>
+    <priorityInType>-10</priorityInType>
+    <verb>clean</verb>
+    <gerund>cleaning</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

@@ -18,7 +18,7 @@ Mark an area, and your colonists keep it clear: plants, trees, rock chunks, sand
 
 - No different plant lists for different areas. One list covers them all.
 - No mining: natural rock walls, ore and mountains stay.
-- No clearing of buildings, items other than rock chunks, filth (rubble included) or corpses.
+- No clearing of buildings, items other than rock chunks, or corpses. Filth, rubble included, is only cleaned up with "Keep the area clean" on (section 5).
 - No replanting or gardening.
 
 ## 4. Target Platform & Dependencies
@@ -58,6 +58,7 @@ Mark an area, and your colonists keep it clear: plants, trees, rock chunks, sand
 ### 5.4 The options menu
 - **Plants to leave alone:** every plant in your game, including ones from other mods, with a search box. Tick a plant to keep it.
 - **What to clear:** plants, trees, rocks, sand and snow can each be switched off. All are on from the start.
+- **Keep the area clean:** one switch for all areas, off from the start. While it's on, colonists also clean up filth, blood and rubble in the marked areas, even outside the home area. (Added 2026-12-31, change request C1.)
 - **Return to Default:** puts everything back as it was.
 
 ## 6. Starter Content (v1)
