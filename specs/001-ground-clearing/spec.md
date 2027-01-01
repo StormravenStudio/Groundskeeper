@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: `docs/PRD.md` (approved by the customer on 2026-12-30): mark an area and colonists keep it clear of plants, trees, rock chunks, sand and snow, except for the plants on a list the player sets in the options.
+**Input**: `docs/PRD.md` (approved by the customer on 2026-12-30): mark an area and colonists keep it clear of plants, trees, rock chunks, sand and snow, except for the plants on a list the player sets in the options. Plus change request C1, approved by the owner on 2026-12-31: an extra switch, "Keep the area clean".
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -70,7 +70,7 @@ Colonists haul rock chunks out of the area: to a stockpile that accepts them, or
 2. **Given** a chunk in the area and no stockpile that accepts it, **When** a colonist hauls it, **Then** it is put down on free ground just outside the area.
 3. **Given** a chunk that was put down just outside the area, **When** time passes, **Then** colonists don't keep moving it.
 4. **Given** a stockpile inside the area that accepts chunks, **When** chunks are stored in it, **Then** they stay there.
-5. **Given** rock walls, ore, buildings, corpses, rubble and other items in the area, **When** colonists clear it, **Then** none of them are mined, taken down, moved or cleaned because of the area.
+5. **Given** rock walls, ore, buildings, corpses, rubble and other items in the area and "Keep the area clean" off, **When** colonists clear it, **Then** none of them are mined, taken down, moved or cleaned because of the area.
 6. **Given** a chunk the player has forbidden, **When** colonists clear the area, **Then** it is left where it is.
 
 ---
@@ -99,16 +99,35 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 
 **Why this priority**: The mod is useful with everything on; this is for fine-tuning.
 
-**Independent Test**: Switch off one of the five, mark an area that holds all five, and see that only that one stays.
+**Independent Test**: Switch off one of the five kinds of clearing, mark an area that holds all five, and see that only that one stays.
 
 **Acceptance Scenarios**:
 
-1. **Given** the mod is new to the game, **When** the player opens the options, **Then** plants, trees, rocks, sand and snow each have a switch and all five are on.
+1. **Given** the mod is new to the game, **When** the player opens the options, **Then** plants, trees, rocks, sand and snow each have a switch and all five are on, and the switch "Keep the area clean" is there and off.
 2. **Given** one switch is off, **When** colonists clear an area holding all five, **Then** they leave that one and clear the others.
 3. **Given** a running game, **When** the player turns a switch on or off, **Then** it works straight away.
-4. **Given** the player has changed switches and ticks, **When** they press Return to Default, **Then** all five switches are on, the list is as it was at the start, and marked areas on the map are unchanged.
+4. **Given** the player has changed switches and ticks, **When** they press Return to Default, **Then** the five switches are on, "Keep the area clean" is off, the list is as it was at the start, and marked areas on the map are unchanged.
+
+### User Story 6 - Keeping the area clean too (Priority: P3)
+
+The player turns on "Keep the area clean" in the options, and colonists also clean up filth, blood and rubble in the marked areas, even far from the base. It is off until the player turns it on.
+
+**Why this priority**: Asked for after the PRD was approved (C1). The rest works without it.
+
+**Independent Test**: Put dirt, blood and rubble in a marked area outside the home area. With the switch off they stay; with it on they are cleaned up, and the same things just outside the area stay.
+
+**Acceptance Scenarios**:
+
+1. **Given** the switch is off, **When** there is filth, blood or rubble in an area outside the home area, **Then** nobody cleans it up because of the area.
+2. **Given** the switch is on, **When** there is filth, blood or rubble in the area, outside the home area, **Then** a colonist who does cleaning work cleans it up.
+3. **Given** the switch is on, **When** there is filth outside both the area and the home area, **Then** it is left alone.
+4. **Given** the switch is on and there is filth both in the home area and in a marked area outside it, **When** a colonist goes cleaning, **Then** they do the home area first.
+5. **Given** a running game, **When** the player turns the switch on or off, **Then** it works straight away, in all areas and colonies.
+6. **Given** the switch is on, **When** new filth lands in a cleaned area, **Then** it is cleaned up again.
 
 ### Edge Cases
+
+- "Keep the area clean" is on and the area overlaps the home area: the filth there is cleaned once, as home-area cleaning.
 
 - A plant becomes protected (ticked, or Prevent Cutting turned on) while a colonist is walking to it or cutting it: the work stops and the plant stays.
 - The player orders a protected plant cut by hand: the order is carried out as usual. The list only stops cutting caused by the area.
@@ -138,9 +157,11 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 - **FR-006**: A chunk in a stockpile that accepts it, even inside the area, or already put down outside the area MUST NOT be moved because of the area.
 - **FR-007**: Colonists MUST clear away snow lying in the area, and sand where the game has it.
 - **FR-008**: Anything in FR-004, FR-005 and FR-007 that comes back MUST be cleared again for as long as the ground is marked.
-- **FR-009**: Clearing MUST be part of the work the game already has (Plant cut for plants and trees, Haul for chunks, Clean for snow and sand, as in the game itself), and MUST follow work priorities, allowed areas and forbidden items.
-- **FR-010**: Nothing else may be changed because of the area: not rock walls, ore, buildings, other items, filth, rubble or corpses, and nothing outside the area except where a chunk is put down.
+- **FR-009**: Clearing MUST be part of the work the game already has (Plant cut for plants and trees, Haul for chunks, Clean for snow, sand, filth and rubble, as in the game itself), and MUST follow work priorities, allowed areas and forbidden items.
+- **FR-010**: Nothing else may be changed because of the area: not rock walls, ore, buildings, other items or corpses, filth and rubble only as FR-023 says, and nothing outside the area except where a chunk is put down.
 - **FR-011**: Work that can't be done MUST be skipped without repeated attempts or errors.
+
+- **FR-023**: While "Keep the area clean" is on, colonists MUST also clean up filth, blood and rubble in the area, inside or outside the home area, after the cleaning in the home area. While it is off, the area MUST NOT cause any of that.
 
 **What is left alone**
 
@@ -152,7 +173,7 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 
 - **FR-015**: The options MUST list every plant in the player's game, from DLCs and other mods too, each with a tick box, and a search box that filters by name.
 - **FR-016**: At the start, the plants in "Starting list" below MUST be ticked and everything else unticked.
-- **FR-017**: The options MUST have a switch each for plants, trees, rocks, sand and snow, all on at the start.
+- **FR-017**: The options MUST have a switch each for plants, trees, rocks, sand and snow, all on at the start, and a switch "Keep the area clean" for all areas, off at the start.
 - **FR-018**: "Return to Default" MUST restore the starting ticks and switches and MUST NOT change any marked area.
 - **FR-019**: Changes in the options MUST work straight away in a running game, apply to all colonies and survive restarts.
 - **FR-020**: A ticked plant whose mod or DLC is missing MUST cause no error, and MUST still be ticked when it returns.
@@ -183,7 +204,7 @@ The five trees are exactly the ones the game puts in its own "super" tree group.
 
 - **Ground-clearing area**: the marked ground on one map. Saved with the game.
 - **Plants to leave alone**: one list for the whole game of the kinds of plant that are ticked. Belongs to the player's options, not to a colony.
-- **What to clear**: five switches (plants, trees, rocks, sand, snow). Belongs to the player's options.
+- **What to clear**: five switches (plants, trees, rocks, sand, snow) and "Keep the area clean". Belongs to the player's options.
 
 ## Success Criteria *(mandatory)*
 
@@ -224,11 +245,10 @@ What she is asked to confirm, next to the acceptance scenarios above. Every numb
 | S7 | Where chunks go without a stockpile | The nearest free ground outside the area, at most 10 tiles from its edge. If there is none, the chunk stays where it is. |
 | S8 | How much snow and sand is cleared | The same as the game's own snow clearing does. |
 | S9 | Left alone from the start (Q7) | The eight plants under "Starting list". |
-| S10 | Switches | Plants, trees, rock chunks, sand and snow, all on from the start. |
+| S10 | Switches | Plants, trees, rock chunks, sand and snow, all on from the start. "Keep the area clean" is off from the start (settled with her on 2026-12-30). |
 | S11 | Number of areas | One area per map, in as many separate patches as you like. |
 | S12 | Look | Place, color and layout as in mockup round 1. |
-
-"Keep the area clean" (C1) is not in this list: the owner hasn't decided on it yet.
+| S13 | Keep the area clean: what comes first | The home area is cleaned first, then the marked areas, so a big area outdoors doesn't keep the base dirty. |
 
 ## Clarifications
 
@@ -240,13 +260,13 @@ What she is asked to confirm, next to the acceptance scenarios above. Every numb
 - A plant with Prevent Cutting on is always left alone.
 - One plant list for all areas.
 - Two buttons that work like the game's other area buttons.
+- "Keep the area clean" (C1) is one switch for all areas, off at the start. It also covers filth, blood and rubble. The owner put it in the first version on 2026-12-31.
 
 ### Still open
 
 | # | Question | Who | What depends on it |
 |---|---|---|---|
-| C1 | Change request: a switch "Keep the area clean", off at the start, that also has colonists clean filth, blood and rubble in the area. Goes beyond the PRD, so it is not in this spec. | Owner | A user story of its own, and "filth, rubble" in FR-010 and in story 3, scenario 5. To be settled before the plan. |
-| S1-S12 | The suggestions under "Scenario review", not confirmed yet. | Customer | S2 to S7 shape the work itself, so they are settled before the plan. S12 holds up only the area's color, the buttons and the options window. |
+| S1-S13 | The suggestions under "Scenario review", not confirmed yet. | Customer | S2 to S7 and S13 shape the work itself, so they are settled before the plan. S12 holds up only the area's color, the buttons and the options window. |
 | Q7 | Is the starting list right, with Gauranlen moss, Gauranlen pods and harbinger trees on it? We assume yes. | Customer | Only the starting ticks (FR-016). A list of names, so it holds nothing up. |
 | Q8 | Cut plants that aren't ripe yet straight away, or wait until they are ripe? We assume straight away. | Customer | Which plants are given out as work (FR-004). Settle before the plan. |
 | Q9 | Does something planted still count as planted once its growing zone or planter is gone? We assume no, so it is cut. | Customer | What is protected (FR-012). Settle before the plan. |
