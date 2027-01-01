@@ -113,7 +113,7 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 - A plant becomes protected (ticked, or Prevent Cutting turned on) while a colonist is walking to it or cutting it: the work stops and the plant stays.
 - The player orders a protected plant cut by hand: the order is carried out as usual. The list only stops cutting caused by the area.
 - Nobody can reach the thing to be cleared, or it is reserved by someone else: it is skipped, with no repeated attempts and no errors.
-- There is no free ground near the edge of the area for a chunk: it stays where it is until there is.
+- There is no free ground within 10 tiles of the edge of the area for a chunk: it stays where it is until there is.
 - The area covers the whole map, so there is no "outside": chunks with no stockpile stay where they are.
 - The area overlaps the home area, a stockpile or an allowed area: each works as it does without the mod.
 - Colonists whose beliefs forbid or dislike cutting trees: the game's own rules for them apply.
@@ -134,7 +134,7 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 **What is cleared**
 
 - **FR-004**: Colonists MUST, without orders, cut wild plants and trees in the area, and the player MUST get what cutting them by hand would give.
-- **FR-005**: Colonists MUST move rock chunks in the area to a stockpile that accepts them or, when there is none, to free ground just outside the area.
+- **FR-005**: Colonists MUST move rock chunks in the area to a stockpile that accepts them or, when there is none, to the nearest free ground outside the area, at most 10 tiles from its edge (S7).
 - **FR-006**: A chunk in a stockpile that accepts it, even inside the area, or already put down outside the area MUST NOT be moved because of the area.
 - **FR-007**: Colonists MUST clear away snow lying in the area, and sand where the game has it.
 - **FR-008**: Anything in FR-004, FR-005 and FR-007 that comes back MUST be cleared again for as long as the ground is marked.
@@ -209,6 +209,27 @@ The five trees are exactly the ones the game puts in its own "super" tree group.
 - Running alongside Clear Ground isn't supported (PRD section 7).
 - Out of scope (PRD sections 3 and 10): different lists for different areas, mining, clearing buildings or other items, and replanting.
 
+## Scenario review (for the customer)
+
+What she is asked to confirm, next to the acceptance scenarios above. Every number or rule a player will notice is here with our suggestion; "use your suggestions" settles them all.
+
+| # | What | Our suggestion |
+|---|---|---|
+| S1 | Who clears, and under which work | Any colonist with that work switched on: Plant cut for plants and trees, Haul for rock chunks, Clean for snow and sand. No skill needed. |
+| S2 | What comes first | Within each kind of work, the colony's ordinary jobs come first (plants you marked by hand, normal hauling); clearing the area comes after them. Snow and sand go in the same order as in the game's own snow-clearing area. |
+| S3 | How soon a plant that grows back is cut | As soon as it comes up, however small. |
+| S4 | Plants that aren't ripe (Q8) | Cut straight away; you get nothing from an unripe berry bush or healroot. |
+| S5 | Planted, but the growing zone is gone (Q9) | Counts as wild, so it is cut. |
+| S6 | Trees | Includes saplings and stumps. Felling a tree leaves a stump, and the stump is cleared too. |
+| S7 | Where chunks go without a stockpile | The nearest free ground outside the area, at most 10 tiles from its edge. If there is none, the chunk stays where it is. |
+| S8 | How much snow and sand is cleared | The same as the game's own snow clearing does. |
+| S9 | Left alone from the start (Q7) | The eight plants under "Starting list". |
+| S10 | Switches | Plants, trees, rock chunks, sand and snow, all on from the start. |
+| S11 | Number of areas | One area per map, in as many separate patches as you like. |
+| S12 | Look | Place, color and layout as in mockup round 1. |
+
+"Keep the area clean" (C1) is not in this list: the owner hasn't decided on it yet.
+
 ## Clarifications
 
 ### Settled with the customer before this spec (2026-12-30)
@@ -225,6 +246,7 @@ The five trees are exactly the ones the game puts in its own "super" tree group.
 | # | Question | Who | What depends on it |
 |---|---|---|---|
 | C1 | Change request: a switch "Keep the area clean", off at the start, that also has colonists clean filth, blood and rubble in the area. Goes beyond the PRD, so it is not in this spec. | Owner | A user story of its own, and "filth, rubble" in FR-010 and in story 3, scenario 5. To be settled before the plan. |
+| S1-S12 | The suggestions under "Scenario review", not confirmed yet. | Customer | S2 to S7 shape the work itself, so they are settled before the plan. S12 holds up only the area's color, the buttons and the options window. |
 | Q7 | Is the starting list right, with Gauranlen moss, Gauranlen pods and harbinger trees on it? We assume yes. | Customer | Only the starting ticks (FR-016). A list of names, so it holds nothing up. |
 | Q8 | Cut plants that aren't ripe yet straight away, or wait until they are ripe? We assume straight away. | Customer | Which plants are given out as work (FR-004). Settle before the plan. |
 | Q9 | Does something planted still count as planted once its growing zone or planter is gone? We assume no, so it is cut. | Customer | What is protected (FR-012). Settle before the plan. |
