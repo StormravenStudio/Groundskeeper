@@ -443,6 +443,22 @@ namespace Groundskeeper.Steps
             });
         }
 
+        /// <summary>Presses the plant's own Prevent Cutting button, which must be on beforehand.</summary>
+        [Given("Prevent Cutting is switched off for the plant at \\({int}, {int}\\)")]
+        public Task AllowCutting(PickleContext ctx, int x, int z)
+        {
+            return OnMain(() =>
+            {
+                CompPlantPreventCutting comp = PlantAt(ctx, x, z).TryGetComp<CompPlantPreventCutting>();
+                ctx.Require(comp != null, $"the plant at ({x}, {z}) has no Prevent Cutting");
+                ctx.Require(comp.PreventCutting, "Prevent Cutting was already off");
+                Command_Toggle button = comp.CompGetGizmosExtra().OfType<Command_Toggle>().FirstOrDefault();
+                ctx.Require(button != null, "the plant shows no Prevent Cutting button");
+                button.toggleAction();
+                ctx.Require(!comp.PreventCutting, "Prevent Cutting did not switch off");
+            });
+        }
+
         [Given("the tree at \\({int}, {int}\\) is marked for extraction")]
         public Task MarkedForExtraction(PickleContext ctx, int x, int z)
         {

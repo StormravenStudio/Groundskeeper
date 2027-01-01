@@ -66,10 +66,11 @@ Feature: Groundskeeper - choosing which plants to leave alone
     And the game runs until there is no "Plant_Dandelion" at (110, 102), for at most 3000 ticks
     Then no errors were logged
 
-  # Every plant in the game that has Prevent Cutting is ticked at the start, so it is unticked first.
+  # Every plant in the game that has Prevent Cutting is ticked and has it on at the start, so both are switched off first.
   @us2 @edge @requires:Royalty @master-save @slow @timeout:600
   Scenario: Edge, FR-013 - Prevent Cutting turned on during the cutting stops the work
     Given a "Plant_TreeAnima" grows at (102, 102)
+    And Prevent Cutting is switched off for the plant at (102, 102)
     And the ground from (100, 100) to (108, 104) is marked for ground clearing
     When I open the options of Groundskeeper
     And I untick "Plant_TreeAnima" in the options

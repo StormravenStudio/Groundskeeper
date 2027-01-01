@@ -205,6 +205,7 @@ Every step does all game access on the main thread (`OnMain`). Add them phase by
 | `no plant on the map is marked for cutting` | No cut or harvest designation | ColonistNamePlates `MarkingSteps.cs` (`nothing is designated or ordered at`) |
 | `the tree at \({int}, {int}\) is marked for extraction` | The game's extract designator | new |
 | `Prevent Cutting is switched on for the plant at \({int}, {int}\)` | Through the plant's own comp toggle | new |
+| `Prevent Cutting is switched off for the plant at \({int}, {int}\)` | The same toggle; fails if it was already off | new |
 | `walls close in the cell \({int}, {int}\)` | Eight walls around it; the home area stays unchanged | studio template (`a {string} is built on the map at`) |
 | `a {string} is built on the map at \({int}, {int}\)` | Natural rock, ore or wall; home area unchanged | studio template |
 | `there is no fire on the map` | | new |
@@ -295,7 +296,7 @@ Left to manual: the drag outline and sounds (M1), button tooltips (M12).
 
 ## 7. Questions and gaps found while writing the tests
 
-1. **Prevent Cutting and the starting list.** In the game and its DLCs only the five special trees have Prevent Cutting, and all five are ticked from the start. So US2-6 only matters for a special tree the player has unticked (or another mod's plant). The tests untick the anima tree first. Worth knowing before telling the customer what this protects.
+1. **Prevent Cutting and the starting list.** In the game and its DLCs only the five special trees have Prevent Cutting, and all five are ticked from the start. So US2-6 only matters for a special tree the player has unticked (or another mod's plant). Unticking alone doesn't get a special tree cut; Prevent Cutting must also be switched off, and the tests that need the anima tree cut do both. Worth knowing before telling the customer what this protects.
 2. **Thin layer next to a deep one.** The game clears snow and sand together when either is 0.2 deep or more. data-model.md said a thin layer doesn't count. **Settled:** as the game does (S8), among the switched-on layers. data-model.md, R25, R26 and R30 say so now.
 3. **250 ticks.** data-model.md said both "older than" and "from". **Settled:** from 250 ticks (R39).
 4. **600-tick wait after a failed drop search** is not in the rules table, so no rule case covers it. It only affects speed; the game test for "no free ground" allows for it.
