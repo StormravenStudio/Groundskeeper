@@ -99,3 +99,14 @@ Difference -1.1% (pairs from -9.4% to +9.6%), within the limit of 5%.
 **SC-004: met.** With the list padded to 500 plants: one search 0.02 ms (6 ms at most), building the rows about 12 ms once, drawing the window under 0.6 ms while still, scrolling or typing. Nothing here comes near the 15 seconds.
 
 No change to `MapComponent_GroundClearing.cs` is needed.
+
+**Rock chunks with no stockpile (code review, 2027-01-01).** Second one-off probe: 100 by 100 area, 20 haulers. The first measurement showed the search for a drop spot adding 250% to 380% to the tick time. Fixed in `ChunkWork.cs` (one full search per job, edge cells asked nearest first). Measured against idle colonists, so the percentages are strict:
+
+| Case | Search, ms per tick | Added to the tick time |
+|---|---|---|
+| 500 chunks, open ground | 0.044 | 3.2% |
+| 2,000 chunks, open ground | 0.081 | 8.4% |
+| 500 chunks, nowhere to put them | 0.078 | 24.6% |
+| 2,000 chunks, nowhere to put them | 0.033 | 14.5% |
+
+Accepted: the cases over 5% are extreme ones and cost under 0.1 ms of a tick that has about 16 ms. With nowhere to put them, single ticks reach 29 ms now and then.
