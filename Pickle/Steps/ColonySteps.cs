@@ -185,7 +185,64 @@ namespace Groundskeeper.Steps
         public Task RunUntilDoingOn(PickleContext ctx, string name, string job, int x, int z, int ticks)
         {
             return RunUntil(ctx, ticks, () => IsDoingOn(Colonist(ctx, name), job, Cell(ctx, x, z)),
-                () => Describe(Colonist(ctx, name)));
+                () => Describe(Colonist(ctx, name)) + Diagnose(Colonist(ctx, name), Cell(ctx, x, z)));
+        }
+
+        /// <summary>
+        /// TEMPORARY (FR-013 edge scenario): why the plant on the cell is not given to this colonist. Only
+        /// reads; remove once the cause is known.
+        /// </summary>
+        private static string Diagnose(Pawn pawn, IntVec3 cell)
+        {
+            var text = new System.Text.StringBuilder(" || DIAG ");
+            void Add(string label, Func<object> value)
+            {
+                try
+                {
+                    text.Append(label).Append('=').Append(value() ?? "null").Append("; ");
+                }
+                catch (Exception e)
+                {
+                    text.Append(label).Append(" threw ").Append((e.InnerException ?? e).Message).Append("; ");
+                }
+            }
+
+            Plant plant = cell.GetPlant(pawn.Map);
+            if (plant == null)
+            {
+                return text.Append("no plant on the cell").ToString();
+            }
+
+            MapComponent_GroundClearing clearing = pawn.Map.GetComponent<MapComponent_GroundClearing>();
+            WorkGiverDef work = DefDatabase<WorkGiverDef>.GetNamedSilentFail("GK_CutPlantsInArea");
+            var scanner = work?.Worker as WorkGiver_Scanner;
+
+            // Read the list first: ShouldSkip below may rebuild it.
+            Add("inList", () => clearing.Plants.Contains(plant));
+            Add("listCount", () => clearing.Plants.Count);
+            Add("plant", () => $"{plant.def.defName} spawned={plant.Spawned} destroyable={plant.def.destroyable} "
+                + $"isTree={plant.def.plant.IsTree} category={plant.def.plant.treeCategory} loversCare={plant.def.plant.treeLoversCareIfChopped}");
+            Add("marked", () => clearing.IsMarked(cell));
+            Add("ticked", () => GroundskeeperMod.Settings.IsPlantTicked(plant.def.defName,
+                PlantList.IsStartingPlant(plant.def.defName, plant.def.plant.treeCategory == TreeCategory.Super)));
+            Add("preventCutting", () => plant.TryGetComp<CompPlantPreventCutting>()?.PreventCutting);
+            Add("switches", () => $"plants={GroundskeeperMod.Settings.ClearPlants} trees={GroundskeeperMod.Settings.ClearTrees}");
+            Add("wantedInArea", () => AccessTools.Method("Groundskeeper.PlantWork:IsWantedInArea").Invoke(null, new object[] { plant }));
+            Add("canCut", () => AccessTools.Method("Groundskeeper.PlantWork:CanCut").Invoke(null, new object[] { pawn, plant, false }));
+            Add("fogged", () => plant.Fogged());
+            Add("burning", () => plant.IsBurning());
+            Add("forbidden", () => plant.IsForbidden(pawn));
+            Add("canReserve", () => pawn.CanReserve(plant));
+            Add("reserver", () => pawn.Map.reservationManager.FirstRespectedReserver(plant, pawn)?.LabelShort);
+            Add("willing", () => PlantUtility.PawnWillingToCutPlant_Job(plant, pawn));
+            Add("jobFailReason", () => JobFailReason.HaveReason ? JobFailReason.Reason : "none");
+            Add("canReach", () => pawn.CanReach(plant, PathEndMode.Touch, pawn.NormalMaxDanger()));
+            Add("workActive", () => $"{pawn.workSettings.WorkIsActive(WorkTypeDefOf.PlantCutting)} "
+                + $"giverInOrder={pawn.workSettings.WorkGiversInOrderNormal.Contains(scanner)}");
+            Add("missingCapacity", () => scanner.MissingRequiredCapacity(pawn)?.defName);
+            Add("shouldSkip", () => scanner.ShouldSkip(pawn));
+            Add("hasJob", () => scanner.HasJobOnThing(pawn, plant));
+            return text.ToString();
         }
 
         [Then("{string} is not doing the job {string} on \\({int}, {int}\\)")]
