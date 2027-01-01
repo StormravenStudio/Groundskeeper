@@ -1,0 +1,141 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace Groundskeeper
+{
+    /// <summary>Looks up what <see cref="Rules"/> needs to know about a chunk, and finds where it can go.</summary>
+    internal static class ChunkWork
+    {
+        /// <summary>Stone chunks only; slag chunks are in another category (D10).</summary>
+        public static bool IsRockChunk(ThingDef def)
+        {
+            return def.category == ThingCategory.Item && def.IsWithinCategory(ThingCategoryDefOf.StoneChunks);
+        }
+
+        /// <summary>Is the thing in the area and to be carried off? Nothing about a particular colonist.</summary>
+        public static bool IsWantedInArea(Thing thing)
+        {
+            return thing.Spawned
+                && thing.Map.GetComponent<MapComponent_GroundClearing>().IsMarked(thing.Position)
+                && Rules.ChunkIsWanted(GroundskeeperMod.Settings.ClearChunks, IsRockChunk(thing.def),
+                    thing.IsInValidStorage());
+        }
+
+        /// <summary>
+        /// The game's own hauling job that takes the chunk just outside the area, or null when there is no
+        /// room. It is no storage job and asks for no haul mark (D8).
+        /// </summary>
+        public static Job OutsideAreaJob(Pawn pawn, Thing chunk, bool forced)
+        {
+            MapComponent_GroundClearing clearing = pawn.Map.GetComponent<MapComponent_GroundClearing>();
+            if (!forced && clearing.DropSearchPaused(pawn))
+            {
+                return null;
+            }
+
+            if (!TryFindDropCell(pawn, chunk, clearing.Ring, out IntVec3 cell))
+            {
+                clearing.PauseDropSearch(pawn);
+                return null;
+            }
+
+            Job job = JobMaker.MakeJob(JobDefOf.HaulToCell, chunk, cell);
+            job.count = chunk.stackCount;
+            job.haulOpportunisticDuplicates = false;
+            job.haulMode = HaulMode.ToCellNonStorage;
+            job.ignoreDesignations = true;
+            return job;
+        }
+
+        /// <summary>The suitable cell of the ring nearest to the chunk (D9).</summary>
+        private static bool TryFindDropCell(Pawn pawn, Thing chunk, List<IntVec3> ring, out IntVec3 found)
+        {
+            found = IntVec3.Invalid;
+            int best = int.MaxValue;
+            IntVec3 from = chunk.Position;
+            for (int i = 0; i < ring.Count; i++)
+            {
+                // The distance is the cheap question, so it comes first.
+                int distance = (ring[i] - from).LengthHorizontalSquared;
+                if (distance < best && CanPutDown(pawn, chunk, ring[i]))
+                {
+                    best = distance;
+                    found = ring[i];
+                }
+            }
+
+            return found.IsValid;
+        }
+
+        private static bool CanPutDown(Pawn pawn, Thing chunk, IntVec3 cell)
+        {
+            Map map = pawn.Map;
+            return cell.Standable(map)
+                && cell.GetDoor(map) == null
+                && !(map.zoneManager.ZoneAt(cell) is Zone_Growing)
+                && GenPlace.HaulPlaceBlockerIn(chunk, cell, map, true) == null
+                && !cell.ContainsStaticFire(map)
+                && !cell.ContainsTrap(map)
+                && !IsNextToMarkedRock(cell, map)
+                && !cell.IsForbidden(pawn)
+                && pawn.CanReserveAndReach(cell, PathEndMode.OnCell, pawn.NormalMaxDanger());
+        }
+
+        /// <summary>A chunk there would be in the way of the miner.</summary>
+        private static bool IsNextToMarkedRock(IntVec3 cell, Map map)
+        {
+            foreach (IntVec3 offset in GenAdj.AdjacentCells)
+            {
+                IntVec3 next = cell + offset;
+                if (next.InBounds(map)
+                    && (map.designationManager.DesignationAt(next, DesignationDefOf.Mine) != null
+                        || map.designationManager.DesignationAt(next, DesignationDefOf.MineVein) != null))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
+    public class WorkGiver_ChunksFromArea : WorkGiver_Scanner
+    {
+        public override PathEndMode PathEndMode => PathEndMode.ClosestTouch;
+
+        public override Danger MaxPathDanger(Pawn pawn) => pawn.NormalMaxDanger();
+
+        public override bool ShouldSkip(Pawn pawn, bool forced = false)
+        {
+            MapComponent_GroundClearing clearing = pawn.Map.GetComponent<MapComponent_GroundClearing>();
+            if (clearing.MarkedCount == 0 || !GroundskeeperMod.Settings.ClearChunks)
+            {
+                return true;
+            }
+
+            clearing.RefreshLists();
+            return clearing.Chunks.Count == 0;
+        }
+
+        public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
+        {
+            return pawn.Map.GetComponent<MapComponent_GroundClearing>().Chunks;
+        }
+
+        // HasJobOnThing is the base one, which asks for the job: the two can't disagree.
+        public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)
+        {
+            if (!ChunkWork.IsWantedInArea(t)
+                || t.IsForbidden(pawn)
+                || !HaulAIUtility.PawnCanAutomaticallyHaulFast(pawn, t, forced))
+            {
+                return null;
+            }
+
+            // A stockpile that takes it comes first.
+            return HaulAIUtility.HaulToStorageJob(pawn, t, forced) ?? ChunkWork.OutsideAreaJob(pawn, t, forced);
+        }
+    }
+}

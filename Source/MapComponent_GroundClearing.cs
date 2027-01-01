@@ -16,9 +16,18 @@ namespace Groundskeeper
         private BoolGrid area;
         private CellBoolDrawer drawer;
 
+        /// <summary>How far outside the area a chunk may be put down (S7).</summary>
+        private const int DropReach = 10;
+
+        /// <summary>How long a colonist who found no drop spot doesn't look again (D9).</summary>
+        private const int DropSearchPauseTicks = 600;
+
         // Nothing below is saved; all of it is rebuilt when needed.
         private readonly List<IntVec3> areaCells = new List<IntVec3>();
         private readonly List<Thing> plants = new List<Thing>();
+        private readonly List<Thing> chunks = new List<Thing>();
+        private readonly Dictionary<Pawn, int> noDropSpotUntil = new Dictionary<Pawn, int>();
+        private List<IntVec3> ring;
         private bool areaCellsStale = true;
         private bool listsChanged = true;
         private int listsBuiltAtTick;
@@ -33,7 +42,35 @@ namespace Groundskeeper
         /// <summary>The plants in the area that may need cutting. An entry can be out of date.</summary>
         public List<Thing> Plants => plants;
 
+        /// <summary>The rock chunks in the area that may need carrying off. An entry can be out of date.</summary>
+        public List<Thing> Chunks => chunks;
+
+        /// <summary>The cells just outside the area, worked out on first use after the area changed (D9).</summary>
+        public List<IntVec3> Ring
+        {
+            get
+            {
+                if (ring == null)
+                {
+                    ring = DropRing.Cells(AreaCells(), map.Size.x, map.Size.z, DropReach);
+                }
+
+                return ring;
+            }
+        }
+
         public int MarkedCount => area.TrueCount;
+
+        /// <summary>Is the colonist still waiting after a search for a drop spot that found nothing?</summary>
+        public bool DropSearchPaused(Pawn pawn)
+        {
+            return noDropSpotUntil.TryGetValue(pawn, out int until) && Find.TickManager.TicksGame < until;
+        }
+
+        public void PauseDropSearch(Pawn pawn)
+        {
+            noDropSpotUntil[pawn] = Find.TickManager.TicksGame + DropSearchPauseTicks;
+        }
 
         public CellBoolDrawer Drawer => drawer ?? (drawer = new CellBoolDrawer(this, map.Size.x, map.Size.z, 3650));
 
@@ -51,6 +88,7 @@ namespace Groundskeeper
             area[cell] = marked;
             areaCellsStale = true;
             listsChanged = true;
+            ring = null;
             drawer?.SetDirty();
         }
 
@@ -72,8 +110,20 @@ namespace Groundskeeper
 
         public Color GetCellExtraColor(int index) => Color.white;
 
+        private List<IntVec3> AreaCells()
+        {
+            if (areaCellsStale)
+            {
+                areaCells.Clear();
+                areaCells.AddRange(area.ActiveCells);
+                areaCellsStale = false;
+            }
+
+            return areaCells;
+        }
+
         /// <summary>
-        /// Brings the list up to date if the area or the options changed, or it has grown old (D3).
+        /// Brings the lists up to date if the area or the options changed, or it has grown old (D3).
         /// </summary>
         public void RefreshLists()
         {
@@ -87,22 +137,32 @@ namespace Groundskeeper
                 return;
             }
 
-            if (areaCellsStale)
-            {
-                areaCells.Clear();
-                areaCells.AddRange(area.ActiveCells);
-                areaCellsStale = false;
-            }
-
             plants.Clear();
-            if (settings.ClearPlants || settings.ClearTrees)
+            chunks.Clear();
+            bool wantPlants = settings.ClearPlants || settings.ClearTrees;
+            if (wantPlants || settings.ClearChunks)
             {
-                foreach (IntVec3 cell in areaCells)
+                foreach (IntVec3 cell in AreaCells())
                 {
-                    Plant plant = cell.GetPlant(map);
-                    if (plant != null && (plant.def.plant.IsTree ? settings.ClearTrees : settings.ClearPlants))
+                    if (wantPlants)
                     {
-                        plants.Add(plant);
+                        Plant plant = cell.GetPlant(map);
+                        if (plant != null && (plant.def.plant.IsTree ? settings.ClearTrees : settings.ClearPlants))
+                        {
+                            plants.Add(plant);
+                        }
+                    }
+
+                    if (settings.ClearChunks)
+                    {
+                        List<Thing> things = cell.GetThingList(map);
+                        for (int i = 0; i < things.Count; i++)
+                        {
+                            if (ChunkWork.IsRockChunk(things[i].def))
+                            {
+                                chunks.Add(things[i]);
+                            }
+                        }
                     }
                 }
             }

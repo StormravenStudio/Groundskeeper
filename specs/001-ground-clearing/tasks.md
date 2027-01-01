@@ -76,9 +76,9 @@
 
 **Independent test**: `us3-chunks.feature`
 
-- [ ] T020 [US3] Add the `chunks` list, the ring and `noDropSpotUntil` to `Source/MapComponent_GroundClearing.cs`, per data-model.md "Not saved, rebuilt when needed"
-- [ ] T021 [US3] Write `Source/ChunkWork.cs`, per data-model.md "Work, from candidate to done" (Chunk), D8, D9 and D10
-- [ ] T022 [US3] Add `GK_HaulChunksFromArea` to `Defs/WorkGiverDefs/Groundskeeper_WorkGivers.xml`
+- [X] T020 [US3] Add the `chunks` list, the ring and `noDropSpotUntil` to `Source/MapComponent_GroundClearing.cs`, per data-model.md "Not saved, rebuilt when needed"
+- [X] T021 [US3] Write `Source/ChunkWork.cs`, per data-model.md "Work, from candidate to done" (Chunk), D8, D9 and D10
+- [X] T022 [US3] Add `GK_HaulChunksFromArea` to `Defs/WorkGiverDefs/Groundskeeper_WorkGivers.xml`
 
 **Checkpoint**: `us3-chunks.feature` passes; a chunk put down outside isn't moved again.
 

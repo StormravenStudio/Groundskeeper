@@ -15,4 +15,18 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <!-- After the colony's own hauling: the game's work in this type has no value below 0. -->
+  <WorkGiverDef>
+    <defName>GK_HaulChunksFromArea</defName>
+    <label>haul rock chunks from the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_ChunksFromArea</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>-10</priorityInType>
+    <verb>haul</verb>
+    <gerund>hauling</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
 </Defs>

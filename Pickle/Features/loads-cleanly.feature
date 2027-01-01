@@ -49,7 +49,7 @@ Feature: Groundskeeper loads cleanly
     And def "GK_CutInArea" of type "JobDef" exists
 
   # Remove @wip in phase 6.
-  @smoke @no-fixture @us3 @wip
+  @smoke @no-fixture @us3
   Scenario: FR-009 - carrying chunks is hauling, after the colony's own
     Then def "GK_HaulChunksFromArea" of type "WorkGiverDef" exists
     And def "GK_HaulChunksFromArea" field "priorityInType" is "-10"

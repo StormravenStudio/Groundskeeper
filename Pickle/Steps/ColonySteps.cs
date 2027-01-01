@@ -33,21 +33,21 @@ namespace Groundskeeper.Steps
         // Helpers (main thread only)
         // ====================================================================================
 
-        private static IntVec3 Cell(PickleContext ctx, int x, int z)
+        internal static IntVec3 Cell(PickleContext ctx, int x, int z)
         {
             var cell = new IntVec3(x, 0, z);
             ctx.Require(cell.InBounds(RequireMap(ctx)), $"({x}, {z}) is outside the map");
             return cell;
         }
 
-        private static Pawn Colonist(PickleContext ctx, string name)
+        internal static Pawn Colonist(PickleContext ctx, string name)
         {
             Pawn pawn = RequireMap(ctx).mapPawns.AllPawnsSpawned.FirstOrDefault(p => p.Name?.ToStringShort == name);
             ctx.Require(pawn != null, $"nobody called \"{name}\" is on the map");
             return pawn;
         }
 
-        private static T Def<T>(PickleContext ctx, string defName) where T : Def
+        internal static T Def<T>(PickleContext ctx, string defName) where T : Def
         {
             T def = DefDatabase<T>.GetNamedSilentFail(defName);
             ctx.Require(def != null, $"there is no {typeof(T).Name} \"{defName}\"");
@@ -66,14 +66,14 @@ namespace Groundskeeper.Steps
             return plant;
         }
 
-        private static string Describe(Pawn pawn)
+        internal static string Describe(Pawn pawn)
         {
             return $"{pawn.LabelShort} is at ({pawn.Position.x}, {pawn.Position.z}), job {pawn.CurJobDef?.defName ?? "none"} "
                 + $"on {pawn.CurJob?.targetA.ToString() ?? "nothing"}";
         }
 
         /// <summary>Runs the game, checking after every tick, until <paramref name="done"/>.</summary>
-        private static async Task RunUntil(PickleContext ctx, int limit, Func<bool> done, Func<string> seen)
+        internal static async Task RunUntil(PickleContext ctx, int limit, Func<bool> done, Func<string> seen)
         {
             int target = await OnMain(() =>
             {
