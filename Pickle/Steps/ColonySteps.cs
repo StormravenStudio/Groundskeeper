@@ -318,7 +318,14 @@ namespace Groundskeeper.Steps
             return OnMain(() =>
             {
                 Plant plant = PlantAt(ctx, x, z);
-                var order = new Designator_PlantsCut();
+
+                // The Orders tab's own Cut plants button. A fresh Designator_PlantsCut is the one on a
+                // selected plant, which refuses a grown tree.
+                Designator_PlantsCut order = DefDatabase<DesignationCategoryDef>.AllDefs
+                    .SelectMany(c => c.AllResolvedDesignators)
+                    .OfType<Designator_PlantsCut>()
+                    .FirstOrDefault();
+                ctx.Require(order != null, "no tab has the Cut plants button");
                 ctx.Require(order.CanDesignateThing(plant).Accepted, "the plant can't be ordered cut");
                 order.DesignateThing(plant);
             });
