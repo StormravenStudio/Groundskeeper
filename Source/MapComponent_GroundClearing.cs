@@ -26,6 +26,7 @@ namespace Groundskeeper
         private readonly List<IntVec3> areaCells = new List<IntVec3>();
         private readonly List<Thing> plants = new List<Thing>();
         private readonly List<Thing> chunks = new List<Thing>();
+        private readonly List<IntVec3> snowCells = new List<IntVec3>();
         private readonly Dictionary<Pawn, int> noDropSpotUntil = new Dictionary<Pawn, int>();
         private List<IntVec3> ring;
         private bool areaCellsStale = true;
@@ -44,6 +45,9 @@ namespace Groundskeeper
 
         /// <summary>The rock chunks in the area that may need carrying off. An entry can be out of date.</summary>
         public List<Thing> Chunks => chunks;
+
+        /// <summary>The cells in the area with snow or sand to clear away. An entry can be out of date.</summary>
+        public List<IntVec3> SnowCells => snowCells;
 
         /// <summary>The cells just outside the area, worked out on first use after the area changed (D9).</summary>
         public List<IntVec3> Ring
@@ -139,8 +143,10 @@ namespace Groundskeeper
 
             plants.Clear();
             chunks.Clear();
+            snowCells.Clear();
             bool wantPlants = settings.ClearPlants || settings.ClearTrees;
-            if (wantPlants || settings.ClearChunks)
+            bool wantSnow = settings.ClearSnow || settings.ClearSand;
+            if (wantPlants || settings.ClearChunks || wantSnow)
             {
                 foreach (IntVec3 cell in AreaCells())
                 {
@@ -151,6 +157,11 @@ namespace Groundskeeper
                         {
                             plants.Add(plant);
                         }
+                    }
+
+                    if (wantSnow && SnowWork.LayersAt(map, cell) != Layers.None)
+                    {
+                        snowCells.Add(cell);
                     }
 
                     if (settings.ClearChunks)

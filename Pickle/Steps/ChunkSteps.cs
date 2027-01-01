@@ -80,17 +80,6 @@ namespace Groundskeeper.Steps
             return OnMain(() => { Put(ctx, defName, x, z); });
         }
 
-        [Given("a forbidden {string} lies at \\({int}, {int}\\)")]
-        public Task LiesForbidden(PickleContext ctx, string defName, int x, int z)
-        {
-            return OnMain(() =>
-            {
-                Thing thing = Put(ctx, defName, x, z);
-                thing.SetForbidden(true, false);
-                ctx.Require(thing.IsForbidden(Faction.OfPlayer), $"the {defName} at ({x}, {z}) could not be forbidden");
-            });
-        }
-
         [Given("a {string} is built on the map at \\({int}, {int}\\)")]
         public Task Built(PickleContext ctx, string defName, int x, int z)
         {

@@ -9,6 +9,7 @@ namespace Groundskeeper
     public static class GroundskeeperDefOf
     {
         public static JobDef GK_CutInArea;
+        public static JobDef GK_ClearSnowInArea;
 
         static GroundskeeperDefOf()
         {

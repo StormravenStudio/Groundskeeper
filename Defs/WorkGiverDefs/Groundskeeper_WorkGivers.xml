@@ -29,4 +29,20 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <!-- Right after the game's own snow-clearing area, which is 10. -->
+  <WorkGiverDef>
+    <defName>GK_ClearSnowInArea</defName>
+    <label>clear snow and sand in the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_ClearSnowInArea</giverClass>
+    <workType>Cleaning</workType>
+    <priorityInType>9</priorityInType>
+    <verb>clear snow</verb>
+    <gerund>clearing snow</gerund>
+    <scanThings>false</scanThings>
+    <scanCells>true</scanCells>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
 </Defs>

@@ -55,7 +55,7 @@ Feature: Groundskeeper loads cleanly
     And def "GK_HaulChunksFromArea" field "priorityInType" is "-10"
 
   # Remove @wip in phase 7.
-  @smoke @no-fixture @us4 @wip
+  @smoke @no-fixture @us4
   Scenario: FR-009 - snow and sand are cleaning work, right after the game's own snow-clearing area
     Then def "GK_ClearSnowInArea" of type "WorkGiverDef" exists
     And def "GK_ClearSnowInArea" field "priorityInType" is "9"

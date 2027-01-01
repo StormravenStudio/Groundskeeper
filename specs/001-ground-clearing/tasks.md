@@ -90,9 +90,9 @@
 
 **Independent test**: `us4-snow-sand.feature`, with and without Odyssey
 
-- [ ] T023 [US4] Add the `snowCells` list to `Source/MapComponent_GroundClearing.cs`. No sand grid without Odyssey (R2)
-- [ ] T024 [US4] Write `Source/SnowWork.cs`: work giver and job, per data-model.md "Work, from candidate to done" (Snow and sand) and D6
-- [ ] T025 [US4] Add `GK_ClearSnowInArea` (work giver and job) to the two files in `Defs/`
+- [X] T023 [US4] Add the `snowCells` list to `Source/MapComponent_GroundClearing.cs`. No sand grid without Odyssey (R2)
+- [X] T024 [US4] Write `Source/SnowWork.cs`: work giver and job, per data-model.md "Work, from candidate to done" (Snow and sand) and D6
+- [X] T025 [US4] Add `GK_ClearSnowInArea` (work giver and job) to the two files in `Defs/`
 
 **Checkpoint**: `us4-snow-sand.feature` passes.
 

@@ -8,4 +8,11 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
+  <JobDef>
+    <defName>GK_ClearSnowInArea</defName>
+    <driverClass>Groundskeeper.JobDriver_ClearSnowInArea</driverClass>
+    <reportString>clearing snow.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
 </Defs>
