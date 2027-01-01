@@ -23,7 +23,7 @@
 
 - [X] T005 Create `Source/Groundskeeper.csproj` (net10.0, references and publish step as in the studio's other 1.7 mods) and `Source/GroundskeeperMod.cs` with an empty options page. `Rules` must be reachable from the rule tests (`InternalsVisibleTo("RuleTests")`)
 - [X] T006 [P] Create `Languages/English/Keyed/Groundskeeper.xml` with the texts from contracts/defs.md and contracts/options-window.md
-- [ ] T007 [P] Make `Textures/UI/Designators/GroundClearingOn.png` and `GroundClearingOff.png` (artist), 128 by 128, from the drawing in mockup round 1 (contracts/defs.md)
+- [X] T007 [P] Make `Textures/UI/Designators/GroundClearingOn.png` and `GroundClearingOff.png` (artist), 128 by 128, from the drawing in mockup round 1 (contracts/defs.md)
 - [X] T008 Create the Pickle steps project `Pickle/Steps/Groundskeeper.Steps.csproj` with the shared steps and the test save T004 asks for
 
 **Checkpoint**: the mod builds and `loads-cleanly.feature` passes. Open the draft pull request.
