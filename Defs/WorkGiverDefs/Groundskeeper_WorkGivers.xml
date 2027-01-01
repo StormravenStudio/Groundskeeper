@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+  <!-- After the colony's own plant cutting: the game's work in this type has no value below 0. -->
+  <WorkGiverDef>
+    <defName>GK_CutPlantsInArea</defName>
+    <label>cut plants in the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_CutInArea</giverClass>
+    <workType>PlantCutting</workType>
+    <priorityInType>-10</priorityInType>
+    <verb>cut</verb>
+    <gerund>cutting</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

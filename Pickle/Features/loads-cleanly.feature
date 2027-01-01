@@ -42,7 +42,7 @@ Feature: Groundskeeper loads cleanly
     And no warnings involving Groundskeeper were logged while the game started
 
   # Remove @wip in phase 4.
-  @smoke @no-fixture @us1 @wip
+  @smoke @no-fixture @us1
   Scenario: FR-009 - cutting in the area is plant cutting, after the colony's own
     Then def "GK_CutPlantsInArea" of type "WorkGiverDef" exists
     And def "GK_CutPlantsInArea" field "priorityInType" is "-10"

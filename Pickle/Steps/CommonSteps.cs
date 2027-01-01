@@ -156,7 +156,10 @@ namespace Groundskeeper.Steps
 
         /// <summary>Saves the game under a scenario name and loads it back; the master is not touched.</summary>
         [When("I save and reload the game", TimeoutSeconds = 300)]
-        public async Task SaveAndReload(PickleContext ctx)
+        public Task SaveAndReload(PickleContext ctx) => SaveAndLoadBack(ctx, null);
+
+        /// <summary>The same, with <paramref name="change"/> run on the save file between the two.</summary>
+        internal static async Task SaveAndLoadBack(PickleContext ctx, Action<string> change)
         {
             MasterSave.Env env = await OnMain(() => MasterSave.Locate(ctx));
             string saveName = "GroundskeeperTests-reload-" + Guid.NewGuid().ToString("N");
@@ -177,6 +180,7 @@ namespace Groundskeeper.Steps
                     await OnMain(() => GameDataSaveLoader.SaveGame(saveName));
                     bool saved = await PollUntil(ctx, () => File.Exists(path) && !LongEventHandler.AnyEventNowOrWaiting, MasterSave.SaveTimeoutSeconds);
                     ctx.Require(saved, $"the game did not write the scenario's save {path}");
+                    change?.Invoke(path);
                     problem = await MasterSave.LoadSave(ctx, saveName);
                 }
                 finally

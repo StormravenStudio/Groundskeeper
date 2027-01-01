@@ -48,10 +48,10 @@
 
 **Independent test**: `us1-clearing.feature`
 
-- [ ] T014 [US1] Write `Source/MapComponent_GroundClearing.cs`: `MapComponent_GroundClearing.area` per data-model.md, saving, drawing in lime-yellow, and the `plants` list with its rebuild (D3)
-- [ ] T015 [US1] Write `Source/Designators.cs` and `Patches/Groundskeeper_Buttons.xml`, per contracts/defs.md "XML patch"
-- [ ] T016 [US1] Write `Source/PlantWork.cs`: work giver and job, per data-model.md "Work, from candidate to done" (Plant) and D4. The job asks `Rules.PlantIsWanted` again on every tick of walking and cutting
-- [ ] T017 [US1] Add `GK_CutPlantsInArea` and `GK_CutInArea` to `Defs/WorkGiverDefs/Groundskeeper_WorkGivers.xml` and `Defs/JobDefs/Groundskeeper_Jobs.xml`
+- [X] T014 [US1] Write `Source/MapComponent_GroundClearing.cs`: `MapComponent_GroundClearing.area` per data-model.md, saving, drawing in lime-yellow, and the `plants` list with its rebuild (D3)
+- [X] T015 [US1] Write `Source/Designators.cs` and `Patches/Groundskeeper_Buttons.xml`, per contracts/defs.md "XML patch"
+- [X] T016 [US1] Write `Source/PlantWork.cs`: work giver and job, per data-model.md "Work, from candidate to done" (Plant) and D4. The job asks `Rules.PlantIsWanted` again on every tick of walking and cutting
+- [X] T017 [US1] Add `GK_CutPlantsInArea` and `GK_CutInArea` to `Defs/WorkGiverDefs/Groundskeeper_WorkGivers.xml` and `Defs/JobDefs/Groundskeeper_Jobs.xml`
 
 **Checkpoint**: `us1-clearing.feature` and `loads-cleanly.feature` pass.
 
