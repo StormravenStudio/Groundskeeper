@@ -45,4 +45,18 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <!-- After the home area: the game's own filth cleaning is 5. -->
+  <WorkGiverDef>
+    <defName>GK_CleanFilthInArea</defName>
+    <label>clean filth in the ground clearing area</label>
+    <giverClass>Groundskeeper.WorkGiver_CleanInArea</giverClass>
+    <workType>Cleaning</workType>
+    <priorityInType>-10</priorityInType>
+    <verb>clean</verb>
+    <gerund>cleaning</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
 </Defs>

@@ -104,10 +104,41 @@ namespace Groundskeeper.Steps
         {
             await OnMain(() =>
             {
-                ctx.Require(label == "GK_OnlyTicked".Translate().ToString(), $"the options have no switch \"{label}\"");
                 ctx.Require(state == "on" || state == "off", $"\"{state}\" is neither on nor off");
-                Page(ctx).SetOnlyTicked(state == "on");
+                OptionsWindow page = Page(ctx);
+                if (label == "GK_OnlyTicked".Translate().ToString())
+                {
+                    page.SetOnlyTicked(state == "on");
+                    return;
+                }
+
+                page.SetSwitch(SwitchCalled(ctx, label), state == "on");
             });
+            await ctx.WaitFrames(2);
+        }
+
+        private static OptionSwitch SwitchCalled(PickleContext ctx, string label)
+        {
+            OptionSwitch option = OptionsWindow.Switches.FirstOrDefault(s => s.LabelKey.Translate().ToString() == label);
+            ctx.Require(option != null, $"the options have no switch \"{label}\"");
+            return option;
+        }
+
+        [Then("the options show the switch {string} as {word}")]
+        public Task ShowsSwitch(PickleContext ctx, string label, string state)
+        {
+            return OnMain(() =>
+            {
+                ctx.Require(state == "on" || state == "off", $"\"{state}\" is neither on nor off");
+                bool on = Page(ctx).IsOn(SwitchCalled(ctx, label));
+                ctx.Assert(on == (state == "on"), $"the switch \"{label}\" is {(on ? "on" : "off")}");
+            });
+        }
+
+        [When("I press Return to Default in the options")]
+        public async Task PressReturnToDefault(PickleContext ctx)
+        {
+            await OnMain(() => Page(ctx).ReturnToDefault());
             await ctx.WaitFrames(2);
         }
 

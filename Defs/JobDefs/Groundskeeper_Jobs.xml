@@ -15,4 +15,11 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
+  <JobDef>
+    <defName>GK_CleanInArea</defName>
+    <driverClass>Groundskeeper.JobDriver_CleanInArea</driverClass>
+    <reportString>cleaning TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
 </Defs>

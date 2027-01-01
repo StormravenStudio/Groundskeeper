@@ -145,7 +145,8 @@ namespace Groundskeeper
             Toil clear = ToilMaker.MakeToil("GK_ClearSnow");
             clear.tickIntervalAction = delta =>
             {
-                workDone += clear.actor.GetStatValue(StatDefOf.GeneralLaborSpeed) * delta;
+                // Not multiplied by delta: the game's own job counts once per interval, and ours is no faster.
+                workDone += clear.actor.GetStatValue(StatDefOf.GeneralLaborSpeed);
                 if (workDone < WorkNeeded)
                 {
                     return;

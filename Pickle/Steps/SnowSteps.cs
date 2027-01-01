@@ -170,5 +170,18 @@ namespace Groundskeeper.Steps
                 }
             });
         }
+
+        [Given("the home area covers \\({int}, {int}\\) to \\({int}, {int}\\)")]
+        public Task HomeArea(PickleContext ctx, int x1, int z1, int x2, int z2)
+        {
+            return OnMain(() =>
+            {
+                Area area = RequireMap(ctx).areaManager.Home;
+                foreach (IntVec3 cell in Ground(ctx, x1, z1, x2, z2).Cells)
+                {
+                    area[cell] = true;
+                }
+            });
+        }
     }
 }

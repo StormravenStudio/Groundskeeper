@@ -62,7 +62,7 @@ Feature: Groundskeeper loads cleanly
     And def "GK_ClearSnowInArea" of type "JobDef" exists
 
   # Remove @wip in phase 8.
-  @smoke @no-fixture @us6 @wip
+  @smoke @no-fixture @us6
   Scenario: FR-009 - cleaning the area is cleaning work, after the home area
     Then def "GK_CleanFilthInArea" of type "WorkGiverDef" exists
     And def "GK_CleanFilthInArea" field "priorityInType" is "-10"

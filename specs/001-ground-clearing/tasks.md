@@ -104,10 +104,10 @@
 
 **Independent test**: `us5-switches.feature` and `us6-keep-clean.feature`
 
-- [ ] T026 [US5] Add the switches and Return to Default to `Source/OptionsWindow.cs`: points 1 to 4 and 8 in contracts/options-window.md
-- [ ] T027 [US6] Add the `filth` list to `Source/MapComponent_GroundClearing.cs`, filled only while `GroundskeeperSettings.keepClean` (data-model.md) is on
-- [ ] T028 [US6] Write `Source/CleaningWork.cs`: work giver and job, per data-model.md "Work, from candidate to done" (Filth) and D7
-- [ ] T029 [US6] Add `GK_CleanFilthInArea` and `GK_CleanInArea` to the two files in `Defs/`
+- [x] T026 [US5] Add the switches and Return to Default to `Source/OptionsWindow.cs`: points 1 to 4 and 8 in contracts/options-window.md
+- [x] T027 [US6] Add the `filth` list to `Source/MapComponent_GroundClearing.cs`, filled only while `GroundskeeperSettings.keepClean` (data-model.md) is on
+- [x] T028 [US6] Write `Source/CleaningWork.cs`: work giver and job, per data-model.md "Work, from candidate to done" (Filth) and D7
+- [x] T029 [US6] Add `GK_CleanFilthInArea` and `GK_CleanInArea` to the two files in `Defs/`
 
 **Checkpoint**: both feature files pass.
 

@@ -20,9 +20,25 @@ namespace Groundskeeper
         public bool StartingValue;
     }
 
+    /// <summary>One of the switches at the top of the options page.</summary>
+    public class OptionSwitch
+    {
+        public readonly string LabelKey;
+        public readonly Func<GroundskeeperSettings, bool> Get;
+        public readonly Action<GroundskeeperSettings, bool> Set;
+
+        public OptionSwitch(string labelKey, Func<GroundskeeperSettings, bool> get,
+            Action<GroundskeeperSettings, bool> set)
+        {
+            LabelKey = labelKey;
+            Get = get;
+            Set = set;
+        }
+    }
+
     /// <summary>
-    /// The options page: the list of plants to leave alone, with its search, mod filter and "Only show ticked".
-    /// The rows are only worked out again when something changes.
+    /// The options page: the switches, and the list of plants to leave alone, with its search, mod filter and
+    /// "Only show ticked". The rows are only worked out again when something changes.
     /// </summary>
     public class OptionsWindow
     {
@@ -30,6 +46,23 @@ namespace Groundskeeper
         private const float RowHeight = 28f;
         private const float ToolbarHeight = 30f;
         private const float CheckboxSize = 24f;
+        private const float ButtonHeight = 35f;
+
+        /// <summary>What colonists clear from the area, in one row.</summary>
+        private static readonly OptionSwitch[] ClearSwitches =
+        {
+            new OptionSwitch("GK_SwitchPlants", s => s.ClearPlants, (s, on) => s.ClearPlants = on),
+            new OptionSwitch("GK_SwitchTrees", s => s.ClearTrees, (s, on) => s.ClearTrees = on),
+            new OptionSwitch("GK_SwitchChunks", s => s.ClearChunks, (s, on) => s.ClearChunks = on),
+            new OptionSwitch("GK_SwitchSand", s => s.ClearSand, (s, on) => s.ClearSand = on),
+            new OptionSwitch("GK_SwitchSnow", s => s.ClearSnow, (s, on) => s.ClearSnow = on)
+        };
+
+        private static readonly OptionSwitch KeepCleanSwitch =
+            new OptionSwitch("GK_KeepClean", s => s.KeepClean, (s, on) => s.KeepClean = on);
+
+        /// <summary>All six switches, in the order of the page.</summary>
+        public static IEnumerable<OptionSwitch> Switches => ClearSwitches.Concat(new[] { KeepCleanSwitch });
 
         private List<PlantRow> allRows;
         private List<string> modNames;
@@ -131,6 +164,17 @@ namespace Groundskeeper
             Settings.SetPlantTicked(row.Def.defName, ticked, row.StartingValue);
         }
 
+        public bool IsOn(OptionSwitch option) => option.Get(Settings);
+
+        public void SetSwitch(OptionSwitch option, bool on) => option.Set(Settings, on);
+
+        /// <summary>The switches and ticks as they come. What narrows the list stays.</summary>
+        public void ReturnToDefault()
+        {
+            Settings.ReturnToDefault();
+            shownStale = true;
+        }
+
         public void SetSearch(string search)
         {
             if (search != Search)
@@ -169,7 +213,7 @@ namespace Groundskeeper
 
         public void Draw(Rect inRect)
         {
-            float y = inRect.y;
+            float y = DrawSwitches(inRect);
 
             Text.Font = GameFont.Medium;
             var headingRect = new Rect(inRect.x, y, inRect.width, Text.LineHeight);
@@ -184,7 +228,56 @@ namespace Groundskeeper
             DrawToolbar(new Rect(inRect.x, y, inRect.width, ToolbarHeight));
             y += ToolbarHeight + Gap;
 
-            DrawList(new Rect(inRect.x, y, inRect.width, inRect.yMax - y));
+            DrawList(new Rect(inRect.x, y, inRect.width, inRect.yMax - y - ButtonHeight - Gap));
+
+            if (Widgets.ButtonText(new Rect(inRect.x, inRect.yMax - ButtonHeight, 180f, ButtonHeight),
+                    "GK_ReturnToDefault".Translate()))
+            {
+                ReturnToDefault();
+            }
+        }
+
+        /// <summary>The switches and the line under them. Returns where the next part starts.</summary>
+        private float DrawSwitches(Rect inRect)
+        {
+            float y = inRect.y;
+
+            Text.Font = GameFont.Small;
+            var introRect = new Rect(inRect.x, y, inRect.width, Text.LineHeight);
+            Widgets.Label(introRect, "GK_SwitchesIntro".Translate());
+            y = introRect.yMax + Gap;
+
+            float x = inRect.x;
+            foreach (OptionSwitch option in ClearSwitches)
+            {
+                x = DrawSwitch(x, y, option) + Gap * 3f;
+            }
+
+            y += CheckboxSize + Gap;
+
+            float noteX = DrawSwitch(inRect.x, y, KeepCleanSwitch) + Gap * 2f;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = Color.gray;
+            Widgets.Label(new Rect(noteX, y, inRect.xMax - noteX, CheckboxSize), "GK_KeepCleanNote".Translate());
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            y += CheckboxSize + Gap;
+
+            GUI.color = Color.gray;
+            Widgets.DrawLineHorizontal(inRect.x, y, inRect.width);
+            GUI.color = Color.white;
+            return y + Gap;
+        }
+
+        /// <summary>One tick box with its name. Returns its right edge.</summary>
+        private float DrawSwitch(float x, float y, OptionSwitch option)
+        {
+            string label = option.LabelKey.Translate();
+            var rect = new Rect(x, y, Text.CalcSize(label).x + CheckboxSize + Gap, CheckboxSize);
+            bool on = IsOn(option);
+            Widgets.CheckboxLabeled(rect, label, ref on);
+            SetSwitch(option, on);
+            return rect.xMax;
         }
 
         private void DrawToolbar(Rect rect)

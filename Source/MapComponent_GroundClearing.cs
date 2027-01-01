@@ -27,6 +27,7 @@ namespace Groundskeeper
         private readonly List<Thing> plants = new List<Thing>();
         private readonly List<Thing> chunks = new List<Thing>();
         private readonly List<IntVec3> snowCells = new List<IntVec3>();
+        private readonly List<Thing> filth = new List<Thing>();
         private readonly Dictionary<Pawn, int> noDropSpotUntil = new Dictionary<Pawn, int>();
         private List<IntVec3> ring;
         private bool areaCellsStale = true;
@@ -48,6 +49,11 @@ namespace Groundskeeper
 
         /// <summary>The cells in the area with snow or sand to clear away. An entry can be out of date.</summary>
         public List<IntVec3> SnowCells => snowCells;
+
+        /// <summary>
+        /// The filth in the area, filled only while "Keep the area clean" is on. An entry can be out of date.
+        /// </summary>
+        public List<Thing> Filth => filth;
 
         /// <summary>The cells just outside the area, worked out on first use after the area changed (D9).</summary>
         public List<IntVec3> Ring
@@ -144,9 +150,10 @@ namespace Groundskeeper
             plants.Clear();
             chunks.Clear();
             snowCells.Clear();
+            filth.Clear();
             bool wantPlants = settings.ClearPlants || settings.ClearTrees;
             bool wantSnow = settings.ClearSnow || settings.ClearSand;
-            if (wantPlants || settings.ClearChunks || wantSnow)
+            if (wantPlants || settings.ClearChunks || wantSnow || settings.KeepClean)
             {
                 foreach (IntVec3 cell in AreaCells())
                 {
@@ -164,14 +171,18 @@ namespace Groundskeeper
                         snowCells.Add(cell);
                     }
 
-                    if (settings.ClearChunks)
+                    if (settings.ClearChunks || settings.KeepClean)
                     {
                         List<Thing> things = cell.GetThingList(map);
                         for (int i = 0; i < things.Count; i++)
                         {
-                            if (ChunkWork.IsRockChunk(things[i].def))
+                            if (settings.ClearChunks && ChunkWork.IsRockChunk(things[i].def))
                             {
                                 chunks.Add(things[i]);
+                            }
+                            else if (settings.KeepClean && things[i] is Filth)
+                            {
+                                filth.Add(things[i]);
                             }
                         }
                     }
