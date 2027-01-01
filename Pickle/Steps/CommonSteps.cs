@@ -54,7 +54,10 @@ namespace Groundskeeper.Steps
         // Options
         // ====================================================================================
 
-        /// <summary>Swaps in fresh settings in memory. The settings file is never written.</summary>
+        /// <summary>
+        /// Swaps in fresh settings in memory and clears the options page's search and filters, which an
+        /// earlier scenario can leave set. The settings file is never written.
+        /// </summary>
         [Given("the mod's options are at their starting values")]
         public Task StartingOptions(PickleContext ctx)
         {
@@ -62,6 +65,7 @@ namespace Groundskeeper.Steps
             {
                 ownSettings = ownSettings ?? GroundskeeperMod.Settings;
                 GroundskeeperMod.Settings = new GroundskeeperSettings();
+                LoadedModManager.GetMod<GroundskeeperMod>().Options.Reset();
             });
         }
 
