@@ -109,4 +109,4 @@ No change to `MapComponent_GroundClearing.cs` is needed.
 | 500 chunks, nowhere to put them | 0.078 | 24.6% |
 | 2,000 chunks, nowhere to put them | 0.033 | 14.5% |
 
-Accepted: the cases over 5% are extreme ones and cost under 0.1 ms of a tick that has about 16 ms. With nowhere to put them, single ticks reach 29 ms now and then.
+Accepted by the Lead Developer (SC-005 is the dev side's own target): the cases over 5% are extreme ones and cost under 0.1 ms of a tick that has about 16 ms. With nowhere to put them, single ticks reach 29 ms now and then.
