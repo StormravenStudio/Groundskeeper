@@ -119,6 +119,7 @@
 - [x] T031 [P] Fill in `CHANGELOG.md` ("Unreleased"), `README.md` and `docs/connected-mods.md`
 - [X] T032 Code review and security review of the branch; fix what they find; reports on the pull request
 - [ ] T033 Full test run with every scenario, then merge
+  - 2027-01-01: all DLCs 44 of 45, the one failure a far-out zoom past the step's limit of 50 (fixed; looks and loads-cleanly then 18 of 18). Base game only: 37 passed, 8 skipped (DLC scenarios), 0 failed.
 - [ ] T034 Look check on the merged build against mockup round 1 (`Pickle/Features/looks.feature`), result recorded here
 - [ ] T035 Write the progress update in `docs/updates/`
 
