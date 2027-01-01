@@ -8,6 +8,9 @@ namespace Groundskeeper
     /// <summary>Looks up what <see cref="Rules"/> needs to know about a chunk, and finds where it can go.</summary>
     internal static class ChunkWork
     {
+        /// <summary>Working space of the search, kept so it isn't made anew each time. Main thread only.</summary>
+        private static long[] queue = new long[0];
+
         /// <summary>Stone chunks only; slag chunks are in another category (D10).</summary>
         public static bool IsRockChunk(ThingDef def)
         {
@@ -81,24 +84,76 @@ namespace Groundskeeper
             return true;
         }
 
-        /// <summary>The suitable cell of the ring nearest to the chunk (D9).</summary>
+        /// <summary>
+        /// The suitable cell of the ring nearest to the chunk (D9); of several as near, the first in the ring.
+        /// Cells are asked nearest first, so that the search stops at the first that will do: the asking is what
+        /// costs.
+        /// </summary>
         private static bool TryFindDropCell(Pawn pawn, Thing chunk, List<IntVec3> ring, out IntVec3 found)
         {
-            found = IntVec3.Invalid;
-            int best = int.MaxValue;
-            IntVec3 from = chunk.Position;
-            for (int i = 0; i < ring.Count; i++)
+            int count = ring.Count;
+            if (queue.Length < count)
             {
-                // The distance is the cheap question, so it comes first.
-                int distance = (ring[i] - from).LengthHorizontalSquared;
-                if (distance < best && CanPutDown(pawn, chunk, ring[i]))
-                {
-                    best = distance;
-                    found = ring[i];
-                }
+                queue = new long[count];
             }
 
-            return found.IsValid;
+            // One number per cell, which sorts by distance and then by place in the ring.
+            IntVec3 from = chunk.Position;
+            for (int i = 0; i < count; i++)
+            {
+                queue[i] = ((long)(ring[i] - from).LengthHorizontalSquared << 32) | (uint)i;
+            }
+
+            // A heap, not a full sort: usually only the first few are ever wanted.
+            for (int i = count / 2 - 1; i >= 0; i--)
+            {
+                SiftDown(i, count);
+            }
+
+            while (count > 0)
+            {
+                IntVec3 cell = ring[(int)(queue[0] & uint.MaxValue)];
+                if (CanPutDown(pawn, chunk, cell))
+                {
+                    found = cell;
+                    return true;
+                }
+
+                queue[0] = queue[--count];
+                SiftDown(0, count);
+            }
+
+            found = IntVec3.Invalid;
+            return false;
+        }
+
+        /// <summary>Moves an entry of the heap down until no entry below it is smaller.</summary>
+        private static void SiftDown(int at, int count)
+        {
+            long value = queue[at];
+            while (true)
+            {
+                int child = 2 * at + 1;
+                if (child >= count)
+                {
+                    break;
+                }
+
+                if (child + 1 < count && queue[child + 1] < queue[child])
+                {
+                    child++;
+                }
+
+                if (queue[child] >= value)
+                {
+                    break;
+                }
+
+                queue[at] = queue[child];
+                at = child;
+            }
+
+            queue[at] = value;
         }
 
         private static bool CanPutDown(Pawn pawn, Thing chunk, IntVec3 cell)
