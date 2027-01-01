@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- The two buttons in the Zone tab -->
+  <GK_ExpandLabel>Expand ground clearing</GK_ExpandLabel>
+  <GK_ExpandDesc>Mark ground that colonists keep clear. They cut plants and trees, carry off rock chunks, and clear away sand and snow. Choose what to leave alone in the mod's options.</GK_ExpandDesc>
+  <GK_ClearLabel>Clear ground clearing</GK_ClearLabel>
+  <GK_ClearDesc>Take ground out of the area that colonists keep clear. Nothing that was removed comes back.</GK_ClearDesc>
+
+  <!-- The options page: the switches -->
+  <GK_SettingsCategory>Groundskeeper</GK_SettingsCategory>
+  <GK_SwitchesIntro>Colonists clear these from the marked area:</GK_SwitchesIntro>
+  <GK_SwitchPlants>Plants</GK_SwitchPlants>
+  <GK_SwitchTrees>Trees</GK_SwitchTrees>
+  <GK_SwitchChunks>Rock chunks</GK_SwitchChunks>
+  <GK_SwitchSand>Sand</GK_SwitchSand>
+  <GK_SwitchSnow>Snow</GK_SwitchSnow>
+  <GK_KeepClean>Keep the area clean</GK_KeepClean>
+  <GK_KeepCleanNote>Also clean up filth, blood and rubble there. Off from the start.</GK_KeepCleanNote>
+
+  <!-- The options page: the plant list -->
+  <GK_PlantsHeading>Plants to leave alone</GK_PlantsHeading>
+  <GK_PlantsHint>Ticked plants are never cut because of the area.</GK_PlantsHint>
+  <GK_Search>Search</GK_Search>
+  <GK_ModFilter>Mod: {0}</GK_ModFilter>
+  <GK_AllMods>All mods</GK_AllMods>
+  <GK_OnlyTicked>Only show ticked</GK_OnlyTicked>
+  <GK_TickedCount>{0} ticked</GK_TickedCount>
+  <GK_NoPlants>No plants found.</GK_NoPlants>
+  <GK_ReturnToDefault>Return to Default</GK_ReturnToDefault>
+
+  <!-- What a colonist is doing -->
+  <GK_ReportClearingSnow>clearing snow.</GK_ReportClearingSnow>
+  <GK_ReportClearingSand>clearing sand.</GK_ReportClearingSand>
+
+</LanguageData>
