@@ -131,6 +131,7 @@ The player turns on "Keep the area clean" in the options, and colonists also cle
 
 - A plant becomes protected (ticked, or Prevent Cutting turned on) while a colonist is walking to it or cutting it: the work stops and the plant stays.
 - The player orders a protected plant cut by hand: the order is carried out as usual. The list only stops cutting caused by the area.
+- The player has marked a tree in the area for extraction, to move it: it isn't cut because of the area.
 - Nobody can reach the thing to be cleared, or it is reserved by someone else: it is skipped, with no repeated attempts and no errors.
 - There is no free ground within 10 tiles of the edge of the area for a chunk: it stays where it is until there is.
 - The area covers the whole map, so there is no "outside": chunks with no stockpile stay where they are.
@@ -223,8 +224,8 @@ The five trees are exactly the ones the game puts in its own "super" tree group.
 - Plants are cut whether or not they are ripe; the player gets what cutting by hand gives at that moment, which is nothing for an unripe berry bush or healroot (Q8).
 - A wild plant that comes up inside a growing zone is left to the game's own growing work.
 - A tree, crop or flower planted in a zone or planter that has since been removed counts as wild (Q9).
-- A plant that is dangerous to cut (the boomshroom can explode) is treated as if the player had ordered it cut.
-- Snow and sand are cleared as far as the game's own snow clearing does it.
+- A boomshroom is cut like any other plant. It explodes when it is damaged, not when it is cut (research R4).
+- Snow and sand are cleared as far as the game's own snow clearing does it, which leaves a thin dusting (research R2).
 - SC-002, SC-004 and SC-005 are the dev side's own targets; the PRD gives no numbers.
 - The two buttons use placeholder pictures until the final ones are made. They must not be Clear Ground's.
 - Running alongside Clear Ground isn't supported (PRD section 7).
@@ -271,4 +272,4 @@ What she is asked to confirm, next to the acceptance scenarios above. Every numb
 | Q8 | Cut plants that aren't ripe yet straight away, or wait until they are ripe? We assume straight away. | Customer | Which plants are given out as work (FR-004). Settle before the plan. |
 | Q9 | Does something planted still count as planted once its growing zone or planter is gone? We assume no, so it is cut. | Customer | What is protected (FR-012). Settle before the plan. |
 
-Q numbers are the rows in the customer's question list. For the plan (dev side): check in the game's code how sand is stored, whether the cleaning job only works in the home area (C1), and what cutting a boomshroom does.
+Q numbers are the rows in the customer's question list. What we found in the game's code for the plan is in `research.md`.
