@@ -116,7 +116,7 @@
 ## Phase 9: Finish
 
 - [ ] T030 Measure the cost with a 100 by 100 area and 20 colonists (SC-005), and scrolling and searching 500 plants (SC-004); record the numbers in `specs/001-ground-clearing/research.md`. Over the limit: spread the pass over several ticks in `Source/MapComponent_GroundClearing.cs`
-- [ ] T031 [P] Fill in `CHANGELOG.md` ("Unreleased"), `README.md` and `docs/connected-mods.md`
+- [x] T031 [P] Fill in `CHANGELOG.md` ("Unreleased"), `README.md` and `docs/connected-mods.md`
 - [ ] T032 Code review and security review of the branch; fix what they find; reports on the pull request
 - [ ] T033 Full test run with every scenario, then merge
 - [ ] T034 Look check on the merged build against mockup round 1 (`Pickle/Features/looks.feature`), result recorded here
