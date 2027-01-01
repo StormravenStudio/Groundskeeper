@@ -78,3 +78,24 @@ Facts about the game that the plan builds on. Read from RimWorld 1.7 (1.7.9846) 
 | D10 | "Rock chunks" are items in the game's stone chunk category; slag chunks are left alone | PRD: rock chunks only | The game's `Chunk` group, which includes slag |
 | D11 | The plant list saves only what the player changed, by Def name, on top of the starting list | A plant whose mod is gone stays ticked (FR-020); a DLC added later brings its special trees ticked; Return to Default is emptying the changes | Saving every ticked plant |
 | D12 | The normal danger limit for all four kinds of work | Nobody ordered this work, so nobody walks into fire or deadly cold for it | `Danger.Deadly`, as for plants the player marked |
+
+## Speed measurements (T030, 2027-01-01)
+
+One-off probe, not kept. Test map, marked area 100 by 100, 20 colonists, 6 pairs of 1,500 ticks.
+
+**SC-005: met.** Same colonists, same plants (4,275), area against the game's own Cut Plants orders on those plants:
+
+| | ms per tick | Colonists on cutting jobs | Plants cut per round |
+|---|---|---|---|
+| Our area | 0.372 | 18.5 of 20 | 355 |
+| Cut Plants orders | 0.376 | 18.8 of 20 | 353 |
+
+Difference -1.1% (pairs from -9.4% to +9.6%), within the limit of 5%.
+
+- Read "without the area" as "the same work without the area". Against idle colonists the area run costs 0.541 against 0.239 ms per tick, which is the cost of 20 colonists working, not of the mod.
+- The mod's own code: 0.014 ms per tick (3.4 ms per 250 ticks). One full list rebuild: 2.7 ms median on a full area, 3.8 ms at most.
+- Rock chunks and cleaning are not in the like-for-like comparison.
+
+**SC-004: met.** With the list padded to 500 plants: one search 0.02 ms (6 ms at most), building the rows about 12 ms once, drawing the window under 0.6 ms while still, scrolling or typing. Nothing here comes near the 15 seconds.
+
+No change to `MapComponent_GroundClearing.cs` is needed.
