@@ -46,7 +46,7 @@ The player opens the mod's options, searches for a plant, ticks it, and from tha
 
 1. **Given** the options are open, **When** the player looks at "Plants to leave alone", **Then** every plant in their game is listed, including plants from DLCs and other mods, each with a tick box.
 2. **Given** the plant list, **When** the player types part of a plant's name in the search box, **Then** only the matching plants are shown, whether typed in capitals or not.
-3. **Given** the mod is new to the game, **When** the player opens the list, **Then** anima trees, anima grass and the other special trees in their game are ticked and nothing else is.
+3. **Given** the mod is new to the game, **When** the player opens the list, **Then** the plants in the starting list (see Requirements) that are in their game are ticked and nothing else is.
 4. **Given** a running game with a plant in the area, **When** the player ticks that kind of plant and closes the options, **Then** it isn't cut, even if a colonist was already on the way to it.
 5. **Given** a ticked plant in the area, **When** the player unticks it, **Then** colonists clear it from then on, without a restart.
 6. **Given** a plant with Prevent Cutting on that isn't ticked, **When** colonists clear the area around it, **Then** it is never cut.
@@ -138,7 +138,7 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 - **FR-006**: A chunk in a stockpile that accepts it, even inside the area, or already put down outside the area MUST NOT be moved because of the area.
 - **FR-007**: Colonists MUST clear away snow lying in the area, and sand where the game has it.
 - **FR-008**: Anything in FR-004, FR-005 and FR-007 that comes back MUST be cleared again for as long as the ground is marked.
-- **FR-009**: Clearing MUST be part of the work the game already has (plant cutting, hauling, and the work that clears snow), and MUST follow work priorities, allowed areas and forbidden items.
+- **FR-009**: Clearing MUST be part of the work the game already has (Plant cut for plants and trees, Haul for chunks, Clean for snow and sand, as in the game itself), and MUST follow work priorities, allowed areas and forbidden items.
 - **FR-010**: Nothing else may be changed because of the area: not rock walls, ore, buildings, other items, filth, rubble or corpses, and nothing outside the area except where a chunk is put down.
 - **FR-011**: Work that can't be done MUST be skipped without repeated attempts or errors.
 
@@ -151,7 +151,7 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 **The options**
 
 - **FR-015**: The options MUST list every plant in the player's game, from DLCs and other mods too, each with a tick box, and a search box that filters by name.
-- **FR-016**: At the start, anima trees, anima grass and the other special trees MUST be ticked and everything else unticked.
+- **FR-016**: At the start, the plants in "Starting list" below MUST be ticked and everything else unticked.
 - **FR-017**: The options MUST have a switch each for plants, trees, rocks, sand and snow, all on at the start.
 - **FR-018**: "Return to Default" MUST restore the starting ticks and switches and MUST NOT change any marked area.
 - **FR-019**: Changes in the options MUST work straight away in a running game, apply to all colonies and survive restarts.
@@ -161,6 +161,23 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 
 - **FR-021**: The mod MUST load without errors or warnings, with and without the DLCs, and MUST be safe to add to a colony in progress.
 - **FR-022**: All text the player sees MUST be translatable.
+
+### Starting list
+
+Taken from the plants in RimWorld 1.7 and its DLCs (checked 2026-12-31). A plant is only listed when its DLC is there.
+
+| Ticked at the start | From | Why |
+|---|---|---|
+| Anima tree | Royalty | Special tree |
+| Anima grass | Royalty | Grows from the anima tree |
+| Gauranlen tree | Ideology | Special tree |
+| Gauranlen moss | Ideology | Grows from the Gauranlen tree (Q7) |
+| Gauranlen pod | Ideology | Holds the seed for a new Gauranlen tree (Q7) |
+| Polux tree | Biotech | Special tree |
+| Harbinger tree | Anomaly | Special tree (Q7) |
+| Archean tree | Odyssey | Special tree |
+
+The five trees are exactly the ones the game puts in its own "super" tree group. A tree from another mod that is in that group is ticked at the start too. Stumps of special trees are ordinary stumps and aren't on the list.
 
 ### Key Entities
 
@@ -181,10 +198,11 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 
 ## Assumptions
 
-- "Trees" are the plants the game itself counts as trees; "plants" are all the others. So the trees switch covers saplings too.
-- "Other special trees" are trees the game treats as special in the way it does the anima tree, such as the Gauranlen tree. The exact starting list is written out at the clarify step from the game's own plants.
+- "Trees" are the plants the game itself counts as trees, including saplings and every kind of stump (chopped, smashed, burned); "plants" are all the others. Felling a tree leaves a stump, and the stump is cleared too.
+- Plants are cut whether or not they are ripe; the player gets what cutting by hand gives at that moment, which is nothing for an unripe berry bush or healroot (Q8).
 - A wild plant that comes up inside a growing zone is left to the game's own growing work.
-- A tree or flower planted in a zone that has since been removed counts as wild.
+- A tree, crop or flower planted in a zone or planter that has since been removed counts as wild (Q9).
+- A plant that is dangerous to cut (the boomshroom can explode) is treated as if the player had ordered it cut.
 - Snow and sand are cleared as far as the game's own snow clearing does it.
 - SC-002, SC-004 and SC-005 are the dev side's own targets; the PRD gives no numbers.
 - The two buttons use placeholder pictures until the final ones are made. They must not be Clear Ground's.
@@ -207,3 +225,8 @@ In the options the player switches off, say, trees and rocks, and colonists clea
 | # | Question | Who | What depends on it |
 |---|---|---|---|
 | C1 | Change request: a switch "Keep the area clean", off at the start, that also has colonists clean filth, blood and rubble in the area. Goes beyond the PRD, so it is not in this spec. | Owner | A user story of its own, and "filth, rubble" in FR-010 and in story 3, scenario 5. To be settled before the plan. |
+| Q7 | Is the starting list right, with Gauranlen moss, Gauranlen pods and harbinger trees on it? We assume yes. | Customer | Only the starting ticks (FR-016). A list of names, so it holds nothing up. |
+| Q8 | Cut plants that aren't ripe yet straight away, or wait until they are ripe? We assume straight away. | Customer | Which plants are given out as work (FR-004). Settle before the plan. |
+| Q9 | Does something planted still count as planted once its growing zone or planter is gone? We assume no, so it is cut. | Customer | What is protected (FR-012). Settle before the plan. |
+
+Q numbers are the rows in the customer's question list. For the plan (dev side): check in the game's code how sand is stored, whether the cleaning job only works in the home area (C1), and what cutting a boomshroom does.

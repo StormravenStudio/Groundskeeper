@@ -31,5 +31,5 @@
 
 ## Notes
 
-- For the clarify step: write out the exact starting list for FR-016, and confirm the assumptions about growing zones and special trees.
+- Clarify (2026-12-31): the starting list for FR-016 is written out. Q7 to Q9 are with the customer; the spec uses our assumed answers until then.
 - Change request C1 is outside this spec until the owner decides (see "Still open").
